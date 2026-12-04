@@ -63,7 +63,10 @@ RENAMED: dict[str, str] = {}
 # Judgement: HQ country differs from the listing country, but this is the
 # issuer's only or primary equity listing of ordinary shares (R5 satisfied).
 ACCEPTED_LISTINGS = {
+    "0700.HK": "Hong Kong is Tencent's only listing",
+    "1910.HK": "Hong Kong primary; US ADS listing approved but not completed (Stage 1b)",
     "AON": "Irish-domiciled; NYSE is its only listing",
+    "ARM": "ADR-only issuer: Nasdaq ADSs allowed by RULES.md A1",
     "ETOR": "Nasdaq is its only listing (Class A ordinary shares)",
     "MELI": "Nasdaq is its primary listing; Brazil line is a BDR",
     "NU": "NYSE is its primary listing; Brazil line is a BDR",
@@ -73,12 +76,9 @@ ACCEPTED_LISTINGS = {
 
 # Judgement: things the automatic checks cannot see.
 EXTRA_FLAGS = {
-    "ARM": ("warn", "Arm trades only as Nasdaq ADSs; no ordinary-share listing",
-            "R5 bars ADRs: needs a rule decision for ADR-only issuers"),
-    "1910.HK": ("warn", "Samsonite planned a US dual listing",
-                "confirm HK is still the primary listing at the freeze (R5)"),
-    "CFLT": ("fail", "symbol removed from Yahoo, consistent with the IBM cash takeover",
-             "find completion date and deal price; R7 cash from completion"),
+    "CFLT": ("fail", "symbol removed from Yahoo: IBM cash takeover at USD 31.00 "
+             "completed 17 Mar 2026 (R7/A3)",
+             "get the 2026-03-06 close and last trading day from another source"),
 }
 
 OTC_EXCHANGES = {"OQB", "OQX", "PNK", "OEM"}
