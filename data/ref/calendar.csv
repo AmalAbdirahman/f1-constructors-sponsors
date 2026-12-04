@@ -1,0 +1,25 @@
+round,name,location,start_date,race_date,sprint,status,note,source_url
+1,Australian Grand Prix,"Melbourne, Australia",2026-03-06,2026-03-08,no,held,,https://www.formula1.com/en/racing/2026
+2,Chinese Grand Prix,"Shanghai, China",2026-03-13,2026-03-15,yes,held,,https://www.formula1.com/en/racing/2026 https://www.formula1.com/en/latest/article/formula-1-and-fia-announce-2026-sprint-calendar.3PyLPAazrBNe8kQIS3wOfY
+3,Japanese Grand Prix,"Suzuka, Japan",2026-03-27,2026-03-29,no,held,,https://www.formula1.com/en/racing/2026
+4,Miami Grand Prix,"Miami, USA",2026-05-01,2026-05-03,yes,held,,https://www.formula1.com/en/racing/2026 https://www.formula1.com/en/latest/article/formula-1-and-fia-announce-2026-sprint-calendar.3PyLPAazrBNe8kQIS3wOfY
+5,Canadian Grand Prix,"Montreal, Canada",2026-05-22,2026-05-24,yes,held,,https://www.formula1.com/en/racing/2026 https://www.formula1.com/en/latest/article/formula-1-and-fia-announce-2026-sprint-calendar.3PyLPAazrBNe8kQIS3wOfY
+6,Monaco Grand Prix,Monaco,2026-06-05,2026-06-07,no,held,,https://www.formula1.com/en/racing/2026
+7,Barcelona-Catalunya Grand Prix,"Barcelona, Spain",2026-06-12,2026-06-14,no,held,,https://www.formula1.com/en/racing/2026
+8,Austrian Grand Prix,"Spielberg, Austria",2026-06-26,2026-06-28,no,held,,https://www.formula1.com/en/racing/2026
+9,British Grand Prix,"Silverstone, Great Britain",2026-07-03,2026-07-05,yes,held,,https://www.formula1.com/en/racing/2026 https://www.formula1.com/en/latest/article/formula-1-and-fia-announce-2026-sprint-calendar.3PyLPAazrBNe8kQIS3wOfY
+10,Belgian Grand Prix,"Spa-Francorchamps, Belgium",2026-07-17,2026-07-19,no,held,,https://www.formula1.com/en/racing/2026
+11,Hungarian Grand Prix,"Budapest, Hungary",2026-07-24,2026-07-26,no,held,,https://www.formula1.com/en/racing/2026
+12,Dutch Grand Prix,"Zandvoort, Netherlands",2026-08-21,2026-08-23,yes,held,,https://www.formula1.com/en/racing/2026 https://www.formula1.com/en/latest/article/formula-1-and-fia-announce-2026-sprint-calendar.3PyLPAazrBNe8kQIS3wOfY
+13,Italian Grand Prix,"Monza, Italy",2026-09-04,2026-09-06,no,held,,https://www.formula1.com/en/racing/2026
+14,Spanish Grand Prix,"Madrid, Spain",2026-09-11,2026-09-13,no,held,,https://www.formula1.com/en/racing/2026
+15,Azerbaijan Grand Prix,"Baku, Azerbaijan",2026-09-24,2026-09-26,no,held,,https://www.formula1.com/en/racing/2026
+16,Bahrain Grand Prix in Malaysia,"Sepang, Malaysia",2026-10-02,2026-10-04,no,rescheduled,"originally 10-12 Apr at Sakhir; cancelled 14 Mar, re-held at Sepang on 2-4 Oct (announced 26 Jul)",https://www.formula1.com/en/racing/2026 https://www.mclaren.com/racing/formula-1/2026/malaysia-to-host-the-2026-bahrain-gp/
+17,Singapore Grand Prix,Singapore,2026-10-09,2026-10-11,yes,held,,https://www.formula1.com/en/racing/2026 https://www.formula1.com/en/latest/article/formula-1-and-fia-announce-2026-sprint-calendar.3PyLPAazrBNe8kQIS3wOfY
+18,United States Grand Prix,"Austin, USA",2026-10-23,2026-10-25,no,held,,https://www.formula1.com/en/racing/2026
+19,Mexico City Grand Prix,"Mexico City, Mexico",2026-10-30,2026-11-01,no,held,,https://www.formula1.com/en/racing/2026
+20,Sao Paulo Grand Prix,"Sao Paulo, Brazil",2026-11-06,2026-11-08,no,held,,https://www.formula1.com/en/racing/2026
+21,Las Vegas Grand Prix,"Las Vegas, USA",2026-11-19,2026-11-21,no,held,race on Saturday night local time,https://www.formula1.com/en/racing/2026
+22,Qatar Grand Prix,"Lusail, Qatar",2026-11-27,2026-11-29,no,held,,https://www.formula1.com/en/racing/2026
+23,Abu Dhabi Grand Prix,"Yas Marina, Abu Dhabi",2026-12-04,2026-12-06,no,scheduled,,https://www.formula1.com/en/racing/2026
+,Saudi Arabian Grand Prix,"Jeddah, Saudi Arabia",2026-04-17,2026-04-19,no,cancelled,cancelled 14 Mar 2026 (Middle East conflict); not replaced,https://www.skysports.com/f1/news/12433/13519453/f1-confirms-cancellation-of-bahrain-and-saudi-arabian-grands-prix

@@ -6,7 +6,7 @@ all: data returns site
 
 # Stage 3: download and cache prices and FX into data/raw/
 data:
-	@echo "make data: not implemented yet (Stage 3)"
+	PYTHONPATH=src $(PYTHON) -m f1fin.data
 
 # Stage 4: returns engine -> data/derived/
 returns:

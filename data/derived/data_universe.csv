@@ -1,0 +1,142 @@
+ticker,group,issuer,teams,currency,price_ccy,minor_unit_divisor,fx_symbol,fx_invert,download,price_source
+0700.HK,main,Tencent Holdings,Ferrari,HKD,HKD,1.0,USDHKD=X,True,ok,yfinance
+1211.SR,main,Saudi Arabian Mining Co,Aston Martin,SAR,SAR,1.0,USDSAR=X,True,ok,yfinance
+1736.TW,main,Johnson Health Tech,Alpine,TWD,TWD,1.0,USDTWD=X,True,ok,yfinance
+1910.HK,main,Samsonite,McLaren,HKD,HKD,1.0,USDHKD=X,True,ok,yfinance
+2222.SR,main,Saudi Aramco,Aston Martin,SAR,SAR,1.0,USDSAR=X,True,ok,yfinance
+2502.T,main,Asahi Group,Ferrari,JPY,JPY,1.0,USDJPY=X,True,ok,yfinance
+5334.T,main,Niterra,Ferrari,JPY,JPY,1.0,USDJPY=X,True,ok,yfinance
+6141.T,main,DMG Mori,Red Bull,JPY,JPY,1.0,USDJPY=X,True,ok,yfinance
+6301.T,main,Komatsu,Williams,JPY,JPY,1.0,USDJPY=X,True,ok,yfinance
+7203.T,main,Toyota Motor,Haas,JPY,JPY,1.0,USDJPY=X,True,ok,yfinance
+7267.T,cup,Honda Motor,Aston Martin,JPY,JPY,1.0,USDJPY=X,True,ok,yfinance
+7821.T,main,Maeda Kosen,Ferrari,JPY,JPY,1.0,USDJPY=X,True,ok,yfinance
+ADEN.SW,main,Adecco,Mercedes,CHF,CHF,1.0,USDCHF=X,True,ok,yfinance
+ADS.DE,main,adidas,"Audi, Mercedes",EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+AKZA.AS,main,AkzoNobel,McLaren,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+AMBP3.SA,main,Ambipar,Ferrari,BRL,BRL,1.0,USDBRL=X,True,ok,yfinance
+AMD,main,AMD,Mercedes,USD,USD,1.0,,,ok,yfinance
+AMXB.MX,main,América Móvil,"Alpine, Cadillac",MXN,MXN,1.0,USDMXN=X,True,ok,yfinance
+AMZN,main,Amazon,Williams,USD,USD,1.0,,,ok,yfinance
+AON,main,Aon,Ferrari,USD,USD,1.0,,,ok,yfinance
+APH,main,Amphenol (CommScope brand),Haas,USD,USD,1.0,,,ok,yfinance
+ARM,main,Arm Holdings,Aston Martin,USD,USD,1.0,,,ok,yfinance
+ART.AX,main,Airtasker,Racing Bulls,AUD,AUD,1.0,AUDUSD=X,False,ok,yfinance
+ARW,main,Arrow Electronics,McLaren,USD,USD,1.0,,,ok,yfinance
+ATRL.TO,main,AtkinsRéalis,Alpine,CAD,CAD,1.0,USDCAD=X,True,ok,yfinance
+BA,main,Boeing,Alpine,USD,USD,1.0,,,ok,yfinance
+BARC.L,main,Barclays,Williams,GBp,GBP,100.0,GBPUSD=X,False,ok,yfinance
+BATS.L,main,BAT,McLaren,GBp,GBP,100.0,GBPUSD=X,False,ok,yfinance
+BF-B,main,Brown-Forman,McLaren,USD,USD,1.0,,,ok,yfinance
+BNY,main,BNY,Williams,USD,USD,1.0,,,ok,yfinance
+BOSS.DE,main,Hugo Boss,"Aston Martin, Racing Bulls",EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+BP.L,main,BP,Audi,GBp,GBP,100.0,GBPUSD=X,False,ok,yfinance
+BRE.MI,main,Brembo,Ferrari,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+BRK-B,main,Berkshire Hathaway,Williams,USD,USD,1.0,,,ok,yfinance
+CALY,main,Callaway Golf Company,Haas,USD,USD,1.0,,,ok,yfinance
+CELH,main,Celsius Holdings,Aston Martin,USD,USD,1.0,,,ok,yfinance
+CFLT,main,Confluent,Racing Bulls,USD,USD,1.0,,,ok,stockanalysis
+CFR.SW,main,Richemont,Mercedes,CHF,CHF,1.0,USDCHF=X,True,ok,yfinance
+CG,main,Carlyle Group,Red Bull,USD,USD,1.0,,,ok,yfinance
+COF,main,Capital One,Aston Martin,USD,USD,1.0,,,ok,yfinance
+COIN,main,Coinbase,Aston Martin,USD,USD,1.0,,,ok,yfinance
+CORZ,main,Core Scientific,Cadillac,USD,USD,1.0,,,ok,yfinance
+CRWD,main,CrowdStrike,Mercedes,USD,USD,1.0,,,ok,yfinance
+CRWV,main,CoreWeave,Aston Martin,USD,USD,1.0,,,ok,yfinance
+CSCO,main,Cisco,McLaren,USD,USD,1.0,,,ok,yfinance
+CTSH,main,Cognizant,Aston Martin,USD,USD,1.0,,,ok,yfinance
+DDD,main,3D Systems,Alpine,USD,USD,1.0,,,ok,yfinance
+DELL,main,Dell,McLaren,USD,USD,1.0,,,ok,yfinance
+DT,main,Dynatrace,Racing Bulls,USD,USD,1.0,,,ok,yfinance
+DXC,main,DXC,Ferrari,USD,USD,1.0,,,ok,yfinance
+ECL,main,Ecolab,McLaren,USD,USD,1.0,,,ok,yfinance
+EIN.DE,main,Einhell Germany AG,Mercedes,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+EL.PA,main,EssilorLuxottica,"Alpine, Aston Martin, Ferrari",EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+ENI.MI,main,Eni,Alpine,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+ENR,main,Energizer,Red Bull,USD,USD,1.0,,,ok,yfinance
+EPC,main,Edgewell,Williams,USD,USD,1.0,,,ok,yfinance
+ETOR,main,eToro,Alpine,USD,USD,1.0,,,ok,yfinance
+EXTR,main,Extreme Networks,Audi,USD,USD,1.0,,,ok,yfinance
+F,cup,Ford Motor,"Racing Bulls, Red Bull",USD,USD,1.0,,,ok,yfinance
+GM,cup,General Motors,Cadillac,USD,USD,1.0,,,ok,yfinance
+GOOGL,main,Alphabet,McLaren,USD,USD,1.0,,,ok,yfinance
+GS,main,Goldman Sachs,McLaren,USD,USD,1.0,,,ok,yfinance
+GTX,main,Garrett Motion,Ferrari,USD,USD,1.0,,,ok,yfinance
+H,main,Hyatt,Audi,USD,USD,1.0,,,ok,yfinance
+HEIA.AS,main,Heineken N.V.,Red Bull,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+HEXA-B.ST,main,Hexagon,Red Bull,SEK,SEK,1.0,USDSEK=X,True,ok,yfinance
+HLT,main,Hilton,McLaren,USD,USD,1.0,,,ok,yfinance
+HPE,main,HPE,Mercedes,USD,USD,1.0,,,ok,yfinance
+HPQ,main,HP Inc.,Ferrari,USD,USD,1.0,,,ok,yfinance
+IBM,main,IBM,Ferrari,USD,USD,1.0,,,ok,yfinance
+IDR.MC,main,Indra Sistemas (Indra Group),Alpine,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+IRM,main,Iron Mountain,McLaren,USD,USD,1.0,,,ok,yfinance
+IVG.MI,cup,Iveco Group,Ferrari,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+KER.PA,main,Kering,Red Bull,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+LAES,main,SEALSQ Corp,Alpine,USD,USD,1.0,,,ok,yfinance
+LIGHT.AS,main,Signify,Mercedes,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+LVS,main,Las Vegas Sands,Ferrari,USD,USD,1.0,,,ok,yfinance
+MA,main,Mastercard,McLaren,USD,USD,1.0,,,ok,yfinance
+MAR,main,Marriott,Mercedes,USD,USD,1.0,,,ok,yfinance
+MBG.DE,cup,Mercedes-Benz Group,Mercedes,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+MC.PA,main,LVMH,Red Bull,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+META,main,Meta Platforms,Mercedes,USD,USD,1.0,,,ok,yfinance
+MGM,main,MGM Resorts,Haas,USD,USD,1.0,,,ok,yfinance
+MNST,main,Monster Beverage,McLaren,USD,USD,1.0,,,ok,yfinance
+MPHASIS.NS,main,Mphasis,Haas,INR,INR,1.0,USDINR=X,True,ok,yfinance
+MSFT,main,Microsoft,Mercedes,USD,USD,1.0,,,ok,yfinance
+NCLH,main,Norwegian Cruise Line Holdings,Aston Martin,USD,USD,1.0,,,ok,yfinance
+NDAQ,main,Nasdaq Inc.,Mercedes,USD,USD,1.0,,,ok,yfinance
+NESN.SW,main,Nestlé,Ferrari,CHF,CHF,1.0,USDCHF=X,True,ok,yfinance
+NOW,main,ServiceNow,Aston Martin,USD,USD,1.0,,,ok,yfinance
+NTAP,main,NetApp,Aston Martin,USD,USD,1.0,,,ok,yfinance
+NU,main,Nu Holdings,Mercedes,USD,USD,1.0,,,ok,yfinance
+NXE.TO,main,NexGen Energy,Aston Martin,CAD,CAD,1.0,USDCAD=X,True,ok,yfinance
+OKTA,main,Okta,McLaren,USD,USD,1.0,,,ok,yfinance
+OR.PA,main,L'Oréal,Ferrari,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+ORCL,main,Oracle,Red Bull,USD,USD,1.0,,,ok,yfinance
+PEP,main,PepsiCo,Mercedes,USD,USD,1.0,,,ok,yfinance
+PG,main,Procter & Gamble,Audi,USD,USD,1.0,,,ok,yfinance
+PHIA.AS,main,Philips,Red Bull,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+PHIN,main,PHINIA,Alpine,USD,USD,1.0,,,ok,yfinance
+PM,main,Philip Morris International,Ferrari,USD,USD,1.0,,,ok,yfinance
+PMNT,main,Perfect Moment,Alpine,USD,USD,1.0,,,ok,yfinance
+PQ.MI,main,Piquadro,Audi,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+PUM.DE,main,Puma,"Aston Martin, Ferrari, McLaren",EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+PVH,main,PVH,Cadillac,USD,USD,1.0,,,ok,yfinance
+PWH.AX,main,PWR Holdings,Red Bull,AUD,AUD,1.0,AUDUSD=X,False,ok,yfinance
+QCOM,main,Qualcomm,Mercedes,USD,USD,1.0,,,ok,yfinance
+RACE.MI,cup,Ferrari N.V.,Ferrari,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+RAND.AS,main,Randstad,Racing Bulls,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+RBRK,main,Rubrik,McLaren,USD,USD,1.0,,,ok,yfinance
+RFG.MI,main,Racing Force S.p.A.,Ferrari,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+RI.PA,main,Pernod Ricard,Ferrari,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+RNO.PA,cup,Renault,Alpine,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+SAP.DE,main,SAP,Mercedes,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+SFL.MI,main,Safilo Group,Racing Bulls,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+SGHC,main,Super Group,Williams,USD,USD,1.0,,,ok,yfinance
+SHEL.L,main,Shell,Ferrari,GBp,GBP,100.0,GBPUSD=X,False,ok,yfinance
+SHW,main,Sherwin-Williams,Mercedes,USD,USD,1.0,,,ok,yfinance
+SIE.DE,main,Siemens,"Racing Bulls, Red Bull",EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+SKF-B.ST,main,SKF,Ferrari,SEK,SEK,1.0,USDSEK=X,True,ok,yfinance
+SNPS,main,Synopsys,Red Bull,USD,USD,1.0,,,ok,yfinance
+STUB,main,StubHub Holdings,Alpine,USD,USD,1.0,,,ok,yfinance
+SU.PA,main,Schneider Electric,McLaren,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+SWK,main,Stanley Black & Decker,McLaren,USD,USD,1.0,,,ok,yfinance
+T,main,AT&T,Red Bull,USD,USD,1.0,,,ok,yfinance
+TEAM,main,Atlassian,Williams,USD,USD,1.0,,,ok,yfinance
+TGYM.MI,main,Technogym,Ferrari,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+TMUS,main,T-Mobile US,McLaren,USD,USD,1.0,,,ok,yfinance
+TMV.DE,main,TeamViewer,Mercedes,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+UBSG.SW,main,UBS,Mercedes,CHF,CHF,1.0,USDCHF=X,True,ok,yfinance
+UCG.MI,main,UniCredit,Ferrari,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+V,main,Visa,"Racing Bulls, Red Bull",USD,USD,1.0,,,ok,yfinance
+VISN,main,Vistance Networks,Haas,USD,USD,1.0,,,ok,yfinance
+VOW3.DE,cup,Volkswagen AG,Audi,EUR,EUR,1.0,EURUSD=X,False,ok,yfinance
+VSNT,main,Versant Media Group,McLaren,USD,USD,1.0,,,ok,yfinance
+WDAY,main,Workday,McLaren,USD,USD,1.0,,,ok,yfinance
+XOM,main,ExxonMobil,"Racing Bulls, Red Bull",USD,USD,1.0,,,ok,yfinance
+XRX,main,Xerox,Aston Martin,USD,USD,1.0,,,ok,yfinance
+XYZ,main,Block,Racing Bulls,USD,USD,1.0,,,ok,yfinance
+YETI,main,YETI,Red Bull,USD,USD,1.0,,,ok,yfinance
+ACWI,benchmark,iShares MSCI ACWI ETF,,USD,USD,1.0,,,ok,yfinance
