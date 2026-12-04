@@ -56,10 +56,9 @@ EXCHANGE_COUNTRY = {
 
 # Symbols that no longer resolve, with the current symbol found by yf.Search.
 # The candidate is checked too; sponsors.csv is not changed (suggestion only).
-RENAMED = {
-    "BK": "BNY", "COMM": "VISN", "EIN3.DE": "EIN.DE", "MODG": "CALY",
-    "OPAP.AT": "ALWN.AT",
-}
+# Applied to sponsors.csv on 2026-12-04: BK->BNY, COMM->VISN, EIN3.DE->EIN.DE,
+# MODG->CALY, OPAP.AT->ALWN.AT (and NXE->NXE.TO for R5).
+RENAMED: dict[str, str] = {}
 
 # Judgement: HQ country differs from the listing country, but this is the
 # issuer's only or primary equity listing of ordinary shares (R5 satisfied).
@@ -76,8 +75,6 @@ ACCEPTED_LISTINGS = {
 EXTRA_FLAGS = {
     "ARM": ("warn", "Arm trades only as Nasdaq ADSs; no ordinary-share listing",
             "R5 bars ADRs: needs a rule decision for ADR-only issuers"),
-    "NXE": ("warn", "NexGen's primary listing is the TSX (NXE.TO); NYSE is secondary",
-            "use NXE.TO (R5), after confirming which NexGen sponsors Aston Martin"),
     "1910.HK": ("warn", "Samsonite planned a US dual listing",
                 "confirm HK is still the primary listing at the freeze (R5)"),
     "CFLT": ("fail", "symbol removed from Yahoo, consistent with the IBM cash takeover",
@@ -102,12 +99,20 @@ NAME_NOISE = {
 # ---------- pure helpers (unit-tested) ----------
 
 LEGAL_FORMS = {"inc", "corp", "corporation", "co", "company", "plc", "ltd",
-               "sa", "ag", "nv", "se", "the"}
+               "sa", "ag", "nv", "se", "the", "of", "and", "de"}
 
 
 def initials(name: str) -> str:
     words = re.findall(r"[a-z0-9]+", name.lower())
     return "".join(w[0] for w in words if w not in LEGAL_FORMS and len(w) > 1)
+
+
+def is_acronym(token: str, inits: str) -> bool:
+    """Exact initials for 2-letter tokens (so HP is not HPE); a prefix of the
+    initials is enough from 3 letters (BNY for Bank of New York Mellon)."""
+    if len(token) == 2:
+        return token == inits
+    return 3 <= len(token) <= 5 and inits.startswith(token)
 
 
 def normalise_name(name: str) -> list[str]:
@@ -120,14 +125,14 @@ def name_score(issuer: str, long_name: str) -> float:
     """Best match of any '/'-separated issuer alternative against the long name."""
     target = normalise_name(long_name)
     best = 0.0
-    for alt in re.split(r"/", issuer.replace("?", "")):
+    issuer = re.sub(r"\(.*?\)", "", issuer.replace("?", ""))
+    for alt in issuer.split("/"):
         tokens = normalise_name(alt)
         if not tokens or not target:
             continue
         ratio = SequenceMatcher(None, " ".join(tokens), " ".join(target)).ratio()
         overlap = sum(t in target for t in tokens) / len(tokens)
-        acronym = float(len(tokens) == 1 and 2 <= len(tokens[0]) <= 5
-                        and tokens[0] == initials(long_name))
+        acronym = float(len(tokens) == 1 and is_acronym(tokens[0], initials(long_name)))
         best = max(best, ratio, overlap, acronym)
     return round(best, 2)
 

@@ -96,3 +96,9 @@ def test_move_confirmed_by_volume_and_no_reversal() -> None:
     assert not ct.move_is_confirmed(adj, light, idx[3])
     bounce = pd.Series([100, 100, 100, 70, 98, 98.0], index=idx)
     assert not ct.move_is_confirmed(bounce, heavy, idx[3])
+
+
+def test_short_forms_and_parentheticals() -> None:
+    assert ct.name_score("BNY", "The Bank of New York Mellon Corporation") == 1.0
+    assert ct.name_score("Allwyn AG (formerly OPAP)", "Allwyn AG") == 1.0
+    assert ct.name_score("HP Inc.", "Hewlett Packard Enterprise Company") < ct.NAME_MIN

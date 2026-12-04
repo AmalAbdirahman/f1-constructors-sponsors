@@ -59,7 +59,7 @@ Aston Martin,Official/Associate/Technical,other,Ogio,check,,,verify current owne
 Aston Martin,Official/Associate/Technical,other,Oakley,listed,EssilorLuxottica,EL.PA,
 Aston Martin,Official/Associate/Technical,other,Velocity Black,listed,Capital One,COF,acquired by Capital One 2023
 Aston Martin,Official/Associate/Technical,other,Valvoline,check,Aramco?,2222.SR,see Alpine note; would duplicate title partner
-Aston Martin,Official/Associate/Technical,other,NexGen,check,NexGen Energy?,NXE,verify which NexGen
+Aston Martin,Official/Associate/Technical,other,NexGen,check,NexGen Energy?,NXE.TO,verify which NexGen; 2026-12-04: ticker NXE->NXE.TO: TSX is NexGen Energy's primary listing and NYSE secondary (R5) https://finance.yahoo.com/quote/NXE.TO/
 Aston Martin,Official/Associate/Technical,other,ServiceNow,listed,ServiceNow,NOW,
 Aston Martin,Official/Associate/Technical,other,Regent Seven Seas Cruises,listed,Norwegian Cruise Line Holdings,NCLH,
 Aston Martin,Official/Associate/Technical,other,Financial Times,private,Nikkei,,
@@ -168,15 +168,15 @@ Haas,Principal/Official/Technical (merged),other,IC,check,,,
 Haas,Principal/Official/Technical (merged),other,Alpinestars,private,,,
 Haas,Principal/Official/Technical (merged),other,Castore,private,,,
 Haas,Principal/Official/Technical (merged),other,New Era,private,,,
-Haas,Principal/Official/Technical (merged),other,TravisMathew,check,Topgolf Callaway / Callaway,MODG,verify ticker after 2025 restructure
+Haas,Principal/Official/Technical (merged),other,TravisMathew,check,Callaway Golf Company,CALY,verify ticker after 2025 restructure; 2026-12-04: MODG no longer resolves on Yahoo; current symbol CALY (Callaway Golf Company) https://finance.yahoo.com/quote/CALY/ per yfinance search; see data/derived/ticker_check.csv (Stage 1); still verify TravisMathew ownership
 Haas,Principal/Official/Technical (merged),other,Tricorp Workwear,private,,,
 Haas,Principal/Official/Technical (merged),other,Schuberth,private,,,
 Haas,Principal/Official/Technical (merged),other,Taittinger,private,,,
 Haas,Principal/Official/Technical (merged),other,MGM Rewards,listed,MGM Resorts,MGM,
-Haas,Principal/Official/Technical (merged),other,CommScope,listed,CommScope,COMM,large 2025 divestment: check adjusted prices
+Haas,Principal/Official/Technical (merged),other,CommScope,listed,Vistance Networks (formerly CommScope),VISN,large 2025 divestment: check adjusted prices; 2026-12-04: COMM no longer resolves on Yahoo; current symbol VISN (Vistance Networks Inc.) https://finance.yahoo.com/quote/VISN/ per yfinance search; see data/derived/ticker_check.csv (Stage 1); rename inferred from Yahoo listing names: verify date and that the CommScope brand stayed with this issuer
 Haas,Principal/Official/Technical (merged),other,Mphasis,listed,Mphasis,MPHASIS.NS,
 Haas,Principal/Official/Technical (merged),other,Orion180,private,,,
-Haas,Principal/Official/Technical (merged),other,Ruckus,check,CommScope?,COMM,duplicate issuer if still CommScope (R5)
+Haas,Principal/Official/Technical (merged),other,Ruckus,check,Vistance Networks?,VISN,duplicate issuer if still CommScope (R5); 2026-12-04: ticker COMM->VISN as CommScope row; still check Ruckus is in this group (R5)
 Haas,Principal/Official/Technical (merged),other,UChicago Medicine,private,,,non-profit
 Haas,Principal/Official/Technical (merged),other,Infobip,private,,,
 Haas,Principal/Official/Technical (merged),other,Vellamo Water,private,,,
@@ -192,7 +192,7 @@ McLaren,Principal & Major,top,DP World,private,Dubai govt,,
 McLaren,Principal & Major,top,Cisco,listed,Cisco,CSCO,
 McLaren,Principal & Major,top,Dell Technologies,listed,Dell,DELL,
 McLaren,Principal & Major,top,Goldman Sachs,listed,Goldman Sachs,GS,
-McLaren,Official/Technical,other,Allwyn,check,Allwyn / OPAP,OPAP.AT,Allwyn-OPAP combination; verify
+McLaren,Official/Technical,other,Allwyn,check,Allwyn AG (formerly OPAP),ALWN.AT,Allwyn-OPAP combination; verify; 2026-12-04: OPAP.AT no longer resolves on Yahoo; current symbol ALWN.AT (Allwyn AG) https://finance.yahoo.com/quote/ALWN.AT/ per yfinance search; see data/derived/ticker_check.csv (Stage 1); R4 still depends on completion date vs the 6 Mar freeze (Stage 1b)
 McLaren,Official/Technical,other,Etihad Airways,state,,,
 McLaren,Official/Technical,other,Puma,listed,Puma,PUM.DE,
 McLaren,Official/Technical,other,Reiss,private,,,
@@ -238,7 +238,7 @@ Mercedes,Team/Technical,other,Akkodis,listed,Adecco,ADEN.SW,
 Mercedes,Team/Technical,other,IWC Schaffhausen,listed,Richemont,CFR.SW,
 Mercedes,Team/Technical,other,Hewlett Packard Enterprise,listed,HPE,HPE,NOT HP Inc. (Ferrari)
 Mercedes,Team/Technical,other,Solera,private,,,
-Mercedes,Team/Technical,other,Einhell,listed,Einhell,EIN3.DE,
+Mercedes,Team/Technical,other,Einhell,listed,Einhell Germany AG,EIN.DE,2026-12-04: EIN3.DE (preference line) no longer resolves on Yahoo; current symbol EIN.DE (Einhell Germany AG) https://finance.yahoo.com/quote/EIN.DE/ per yfinance search; see data/derived/ticker_check.csv (Stage 1); check share-class change date (R5); has zero-volume days
 Mercedes,Team/Technical,other,AMD,listed,AMD,AMD,
 Mercedes,Team/Technical,other,Sherwin-Williams,listed,Sherwin-Williams,SHW,
 Mercedes,Team/Technical,other,Endless,private,,,
@@ -320,7 +320,7 @@ Williams,Official/Technical,other,Barclays,listed,Barclays,BARC.L,
 Williams,Official/Technical,other,Anthropic (Claude),private,,,
 Williams,Official/Technical,other,Komatsu,listed,Komatsu,6301.T,
 Williams,Official/Technical,other,Kraken,check,,,"private at freeze? if it IPOs mid-season, exclude (R6)"
-Williams,Official/Technical,other,BNY,listed,BNY,BK,
+Williams,Official/Technical,other,BNY,listed,BNY,BNY,2026-12-04: ticker BK no longer resolves on Yahoo; current symbol BNY (The Bank of New York Mellon Corp) https://finance.yahoo.com/quote/BNY/ per yfinance search; see data/derived/ticker_check.csv (Stage 1)
 Williams,Official/Technical,other,Gulf Oil,private,Gulf Oil International,,listed Indian affiliate is sideways: excluded (R4)
 Williams,Official/Technical,other,Duracell,listed,Berkshire Hathaway,BRK-B,
 Williams,Official/Technical,other,Stephens,private,,,
