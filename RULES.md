@@ -94,6 +94,74 @@ This is a light-hearted index. It makes no causal claims about sponsorship and
 race results, and it is not financial advice. It publishes derived returns
 only: no raw price data, team logos or liveries.
 
+## Amendments (v1.1)
+
+Each amendment fills a gap or settles an ambiguity in the rule it names,
+where the v1.0 wording above could not be applied as written. Where an
+amendment and the v1.0 text differ, the amendment applies. They were decided
+after the ticker checks (Stages 1 and 1b) and before any window or portfolio
+return was computed. They are not blind: the author had seen ticker-level
+data checks (including some large one-day moves) and knew which sponsors each
+choice affects. The multiverse analysis can vary them.
+
+**A1 (R5). ADR-only issuers.** If an issuer's only equity listing is a
+depositary receipt, that receipt is used. *Reason:* Arm Holdings trades only
+as Nasdaq ADSs; v1.0 would have dropped it on a listing technicality.
+
+**A2 (R2, R5). One issuer in several tiers.** When R5 merges several brands
+of one issuer into one line, the line takes the highest tier any of them
+holds. *Reason:* Aramco (title) and Valvoline (other) at Aston Martin; Cisco
+(top) and Splunk (other) at McLaren.
+
+**A3 (R7). Cash after a takeover.** A sponsor taken over for cash keeps its
+market price while its shares still trade, and becomes cash at the deal price
+from its last trading day. The cash stays in the deal currency: 0% return in
+local currency, while its USD return still moves with FX. A deal paid partly
+in cash and partly in shares is split by value at the deal terms. *Reason:*
+v1.0 did not say what "completion" means when control passes before
+delisting (Iveco), or how cash behaves in USD.
+
+**A4 (R1, R4). Brand ownership is fixed at the freeze.** A sponsoring brand
+maps to the company that owned it on the start date. If the brand is sold
+during the season, the sponsor stays with that company (buy-and-hold, as for
+R6 leavers). *Reason:* Glasurit (BASF Coatings sold to Carlyle on 30 June
+2026) and CommScope (name sold to Amphenol in January 2026).
+
+**A5 (R3). Affiliates of owners.** An affiliate of an owner is a company that
+holds at least 20% of the owner, is at least 20% held by the owner, or shares
+with the owner a shareholder holding at least 20% of each. *Reason:* v1.0
+set no threshold. *Effect:* Iveco (27% held by Exor, Ferrari's largest
+shareholder, at the freeze) moves to the Manufacturers' Cup.
+
+**A6 (R3). Manufacturers' Cup.** One row per listed owner or power-unit
+manufacturer, ranked by its own total return over the window, with the teams
+it owns or supplies shown beside it. *Reason:* v1.0 named the table without
+defining it.
+
+**A7 (Scoring window). Final finish.** The final finish is each market's last
+close on or before Monday 7 December 2026. *Reason:* same wording as the
+start and provisional finish, for markets closed that day.
+
+**A8 (Returns). Local-currency version.** The local-currency team return
+applies the same weights to each stock's local-currency total return, with no
+FX. *Reason:* "local currency" is undefined for a mixed-currency portfolio.
+
+**A9 (R7). Delisting without a takeover.** A sponsor removed from its
+exchange for any other reason keeps the price of the venue where it still
+trades (for example OTC). If it stops trading altogether it is carried at its
+last traded price and flagged; if its shares are cancelled in insolvency its
+return is -100%. *Reason:* Perfect Moment (moved to OTC in June 2026) and
+Ambipar (in judicial recovery).
+
+**A10 (R4). Licensed products.** When the sponsoring product is made or
+published under licence, the sponsor is the company that makes or publishes
+it, not the owner of the brand. *Reason:* HUGO Eyewear (made by Safilo under
+licence from Hugo Boss) and PUBG MOBILE (published by Tencent; IP owned by
+Krafton).
+
 ## Changelog
 
 - v1.0 (2026-12-04): first version.
+- v1.1 (2026-12-04): amendments A1-A10 added, approved by the author after
+  Stage 1b and before any returns were computed; the reason is given with
+  each. The v1.0 wording above is unchanged.
