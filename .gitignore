@@ -19,3 +19,4 @@ Thumbs.db
 
 # Secrets
 .env
+.playwright-mcp/

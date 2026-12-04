@@ -14,7 +14,7 @@ returns:
 
 # Stage 5: generate the GitHub Pages site in docs/
 site:
-	@echo "make site: not implemented yet (Stage 5)"
+	PYTHONPATH=src $(PYTHON) -m f1fin.report
 
 test:
 	$(PYTHON) -m pytest -q
