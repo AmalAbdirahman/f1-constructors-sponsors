@@ -10,7 +10,7 @@ data:
 
 # Stage 4: returns engine -> data/derived/
 returns:
-	@echo "make returns: not implemented yet (Stage 4)"
+	PYTHONPATH=src $(PYTHON) -m f1fin.returns
 
 # Stage 5: generate the GitHub Pages site in docs/
 site:

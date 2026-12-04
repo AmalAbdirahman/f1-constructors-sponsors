@@ -1,0 +1,9 @@
+position,issuer,ticker,currency,tr_usd,tr_local,teams_owned_or_affiliated,pu_supplied_to,start_date,end_date,flags
+1,Honda Motor,7267.T,JPY,0.289029,0.314877,Aston Martin,Aston Martin,2026-03-06,2026-12-04,
+2,Ferrari N.V.,RACE.MI,EUR,0.174693,0.258868,Ferrari,"Ferrari, Haas, Cadillac",2026-03-06,2026-12-04,
+3,General Motors,GM,USD,0.126816,0.126816,Cadillac,,2026-03-06,2026-12-04,
+4,Ford Motor,F,USD,0.021489,0.021489,"Racing Bulls, Red Bull","Red Bull, Racing Bulls",2026-03-06,2026-12-04,
+5,Iveco Group,IVG.MI,EUR,-0.000356,0.071276,Ferrari,,2026-03-06,2026-12-04,
+6,Renault,RNO.PA,EUR,-0.062844,0.004310,Alpine,,2026-03-06,2026-12-04,
+7,Volkswagen AG,VOW3.DE,EUR,-0.292009,-0.241277,Audi,Audi,2026-03-06,2026-12-04,
+8,Mercedes-Benz Group,MBG.DE,EUR,-0.316732,-0.267771,Mercedes,"Mercedes, McLaren, Williams, Alpine",2026-03-06,2026-12-04,

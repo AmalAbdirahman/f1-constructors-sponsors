@@ -112,6 +112,10 @@ UA = {"User-Agent": "f1fin-research/0.1 (cached, low volume)"}
 ECB_URL = ("https://data-api.ecb.europa.eu/service/data/EXR/D.{ccys}.EUR.SP00.A"
            "?startPeriod={start}&format=csvdata")
 FX_XCHECK_TOL = 0.02  # Yahoo vs ECB, USD per unit: flag differences beyond 2%
+# Pegged currencies: (symbol, low, high) band for the Yahoo quote (units per USD).
+# SAR: 3.75 since 1986 (SAMA, https://sama.gov.sa/en-US/News/Pages/news-557.aspx);
+# HKD: 7.75-7.85 convertibility band (HKMA). A quote outside the band is a data error.
+PEG_BANDS = {"USDSAR=X": (3.745, 3.755), "USDHKD=X": (7.75, 7.85)}
 
 
 # ---------- downloads with cache ----------
@@ -322,7 +326,21 @@ def check_fx(symbol: str, hist: pd.DataFrame) -> dict:
             "nan": int(close.isna().sum()),
             "gaps": find_gaps(h.index, "1111100", GAP_DAYS),
             "stale": stale_runs(close),
-            "moves": [f"{d.date()}:{r:+.1%}" for d, r in ret[ret.abs() > FX_MOVE_LIMIT].items()]}
+            "moves": [f"{d.date()}:{r:+.1%}" for d, r in ret[ret.abs() > FX_MOVE_LIMIT].items()],
+            "off_peg": off_peg(symbol, close)}
+
+
+def off_peg(symbol: str, close: pd.Series) -> str:
+    """Days a pegged currency's quote sits outside its band (unit-tested)."""
+    if symbol not in PEG_BANDS:
+        return ""
+    lo, hi = PEG_BANDS[symbol]
+    c = close.dropna()
+    bad = c[(c < lo) | (c > hi)]
+    if bad.empty:
+        return ""
+    return (f"{len(bad)} of {len(c)} days outside the peg band {lo}-{hi} "
+            f"(range {c.min():.4f}-{c.max():.4f}): data error, do not use")
 
 
 # ---------- report ----------
@@ -409,6 +427,8 @@ def write_report(qs: list[Quality], fx: list[dict], fx_needed: dict[str, list[st
                 issues.append(f"{f['nan']} missing")
             issues += [f"gap {g}" for g in f["gaps"]] + [f"stale {s}" for s in f["stale"]]
             issues += [f"move {m}" for m in f["moves"]]
+            if f.get("off_peg"):
+                issues.append(f["off_peg"])
         lines.append(f"| `{f['symbol']}` | {f.get('rows', 0)} | {f.get('first_date', '')} | "
                      f"{f.get('last_date', '')} | {f.get('has_start', False)} | "
                      f"{'; '.join(issues) or 'none'} |")

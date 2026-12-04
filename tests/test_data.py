@@ -94,3 +94,10 @@ def test_fx_crosscheck_eur_uses_usd_column() -> None:
     idx = pd.to_datetime(["2026-03-06"])
     ecb = pd.DataFrame({"USD": [1.10]}, index=idx)
     assert dt.fx_crosscheck("EUR", pd.Series([1.10], index=idx), ecb)["max_abs"] == 0.0
+
+
+def test_off_peg_flags_a_wandering_pegged_rate() -> None:
+    idx = pd.bdate_range("2026-03-02", periods=4)
+    assert dt.off_peg("USDSAR=X", pd.Series([3.75, 3.751, 3.749, 3.75], index=idx)) == ""
+    assert "2 of 4 days" in dt.off_peg("USDSAR=X", pd.Series([3.75, 3.64, 3.79, 3.75], index=idx))
+    assert dt.off_peg("EURUSD=X", pd.Series([1.0, 2.0, 3.0, 4.0], index=idx)) == ""
