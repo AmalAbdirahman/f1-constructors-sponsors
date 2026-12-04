@@ -1,0 +1,12 @@
+team,page,snapshot_ts,days_from_freeze,snapshot_url,flag,html_cache
+Alpine,www.alpinef1.com/partners,20260301023358,-5,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,data\raw\wayback\page_www.alpinef1.com_partners_20260301023358.html
+Aston Martin,www.astonmartinf1.com/en-GB/partners,20260218002517,-16,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,data\raw\wayback\page_www.astonmartinf1.com_en-GB_partners_20260218002517.html
+Audi,www.audif1.com/en/partners,20260219041643,-15,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,data\raw\wayback\page_www.audif1.com_en_partners_20260219041643.html
+Cadillac,www.cadillacf1team.com/partners,20260217054813,-17,https://web.archive.org/web/20260217054813/https://www.cadillacf1team.com/partners,,data\raw\wayback\page_www.cadillacf1team.com_partners_20260217054813.html
+Ferrari,www.ferrari.com/en-EN/formula1/partners,20260102200146,-63,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,R1 flag: only snapshot is more than 30 days before the freeze,data\raw\wayback\page_www.ferrari.com_en-EN_formula1_partners_20260102200146.html
+Haas,www.haasf1team.com/partners,20260217202710,-17,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,data\raw\wayback\page_www.haasf1team.com_partners_20260217202710.html
+McLaren,,,,,no snapshot found,
+Mercedes,www.mercedesamgf1.com/partners,20260213163208,-21,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,data\raw\wayback\page_www.mercedesamgf1.com_partners_20260213163208.html
+Red Bull,www.redbullracing.com/int-en/partners,20260213224309,-21,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,data\raw\wayback\page_www.redbullracing.com_int-en_partners_20260213224309.html
+Racing Bulls,www.visacashapprb.com/int-en/partners,20260213214428,-21,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,data\raw\wayback\page_www.visacashapprb.com_int-en_partners_20260213214428.html
+Williams,www.williamsf1.com/partners,20260209144532,-25,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,data\raw\wayback\page_www.williamsf1.com_partners_20260209144532.html

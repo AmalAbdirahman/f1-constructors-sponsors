@@ -1,0 +1,319 @@
+team,kind,snapshot_name,snapshot_label,table_sponsor,table_source_tier,table_tier,table_status,suggested_tier,snapshot_url,first_later_seen,last_later_seen,note
+Alpine,match,BWT,Title Partner,BWT,Title,title,private,title,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,title from FIA entry name (R2)
+Alpine,match,Eni,Premium Partner,Eni,Premium,top,listed,top,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,MSC Cruises,Premium Partner,MSC Cruises,Premium,top,private,top,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,H. Moser & Cie.,Premium Partner,H. Moser & Cie.,Premium,top,private,top,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,R5 TURBO 3E,Premium Partner,R5 TURBO 3E,Premium,top,owner,top,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,AtkinsRéalis,Team Partner,AtkinsRéalis,Team,other,listed,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Arctic Wolf,Team Partner,Arctic Wolf,Team,other,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Avature,Team Partner,Avature,Team,other,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,BlockDAG,Team Partner,BlockDAG,Team Partner,other,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Businessolver,Team Partner,Businessolver,Team,other,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Castore,Team Partner,Castore,Team,other,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Cato Networks,Team Partner,Cato Networks,Team,other,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Claro,Team Partner,Claro,Team Partner,other,listed,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,eToro,Team Partner,eToro,Team,other,listed,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Eurodatacar,Team Partner,Eurodatacar,Team,other,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,IndraMind,Team Partner,IndraMind,Team,other,listed,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Mobilize Financial Services,Team Partner,Mobilize Financial Services,Team,other,owner,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,MODO Casino,Team Partner,MODO (Modo Casino),Team,other,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,New Era,Team Partner,New Era,Team,other,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,OAKBERRY,Team Partner,OAKBERRY,Team,other,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Qatar Airways,Team Partner,Qatar Airways,Team,other,state,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,SEALSQ,Team Partner,SEALSQ,Team Partner,other,listed,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Shamir,Team Partner,Shamir,Team,other,listed,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Boeing,Team Partner,Boeing,Team,other,listed,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,viagogo,Team Partner,viagogo,Team,other,listed,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,3D Systems,Team Supplier,3D Systems,Supplier/Licensee,supplier,listed,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Alpinestars,Team Supplier,Alpinestars,Supplier/Licensee,supplier,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Beforeyouspeak Coffee,Team Supplier,Beforeyouspeak Coffee,Supplier/Licensee,supplier,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Built For Athletes,Team Supplier,Built For Athletes,Supplier/Licensee,supplier,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Delphi,Team Supplier,Delphi,Supplier/Licensee,supplier,listed,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,HMN24,Team Supplier,HMN24,Supplier/Licensee,supplier,check,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Matrix,Team Supplier,Matrix,Supplier/Licensee,supplier,listed,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,JAAQ,Team Supplier,JAAQ,Supplier/Licensee,supplier,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,LUMI,Team Supplier,LUMI,Supplier/Licensee,supplier,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,M-Experiment,Team Supplier,M-Experiment,Supplier/Licensee,supplier,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,MISSION,Team Supplier,MISSION,Supplier/Licensee,supplier,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Pirelli,Team Supplier,Pirelli,Supplier/Licensee,supplier,series,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Roland DG,Team Supplier,Roland DG,Supplier/Licensee,supplier,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Trak Racer,Team Supplier,Trak Racer,Supplier/Licensee,supplier,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,United Machining,Team Supplier,United Machining,Supplier/Licensee,supplier,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Endstate,Team Licensee,Endstate,Supplier/Licensee,supplier,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,The James Brand,Team Licensee,The James Brand,Supplier/Licensee,supplier,private,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Alpine,match,Perfect Moment,Team Licensee,Perfect Moment,Supplier/Licensee,supplier,listed,other,https://web.archive.org/web/20260301023358/https://www.alpinef1.com/partners,,,
+Aston Martin,match,Aramco,Partners,Aramco,Title,title,listed,title,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,title from FIA entry name (R2)
+Aston Martin,match,Maaden,Principal Partner,Ma'aden,Principal,top,listed,top,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Honda,Technical Partner,Honda,Works PU,owner_pu,owner,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Coreweave,Premium Partners,CoreWeave,Official/Associate/Technical,other,listed,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Cognizant,Premium Partners,Cognizant,Premium Partners,other,listed,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Glenfiddich,Premium Partners,Glenfiddich,Official/Associate/Technical,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Boss,Global Partners,Hugo Boss (BOSS),Official/Associate/Technical,other,listed,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Valvoline,Global Partners,Valvoline,Official/Associate/Technical,other,listed,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Nex Gen,Global Partners,NexGen,Official/Associate/Technical,other,listed,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Cognition,Global Partners,Cognition,Official/Associate/Technical,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Coinbase,Global Partners,Coinbase,Official/Associate/Technical,other,listed,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Service Now,Global Partners,ServiceNow,Official/Associate/Technical,other,listed,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Pepperstone,Global Partners,Pepperstone,Official/Associate/Technical,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,JCB,Global Partners,JCB,Official/Associate/Technical,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Coinpayments,Global Partners,CoinPayments,Global Partners,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Celsius,Global Partners,Celsius,Global Partners,other,listed,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Circle8,Global Partners,Circle8,Global Partners,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Breitling,Global Partners,Breitling,Global Partners,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Netapp,Global Partners,NetApp,Global Partners,other,listed,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Xerox,Global Partners,Xerox,Official/Associate/Technical,other,listed,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,UKG,Official Partners,UKG,Official/Associate/Technical,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Puma,Official Partners,Puma,Official/Associate/Technical,other,listed,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Arm,Official Partners,Arm,Official/Associate/Technical,other,listed,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Velocity Black,Official Partners,Velocity Black,Official/Associate/Technical,other,listed,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Eight Sleep,Official Partners,Eight Sleep,Official Partners,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Elemis,Official Partners,Elemis London,Official/Associate/Technical,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Krown,Official Partners,KROWN,Official/Associate/Technical,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Atlas Air,Official Partners,Atlas Air,Official/Associate/Technical,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Pirelli,Official Partners,Pirelli,Official/Associate/Technical,other,series,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Public,Official Partners,Public,Official/Associate/Technical,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Tiktok,Official Partners,TikTok,Official/Associate/Technical,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Financial Times,Official Partners,Financial Times,Official/Associate/Technical,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Regent,Official Suppliers,Regent Seven Seas Cruises,Official/Associate/Technical,other,listed,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Morrison Foester,Official Suppliers,Morrison Foerster,Official/Associate/Technical,other,private,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Aston Martin,match,Oakley,Official Suppliers,Oakley,Official/Associate/Technical,other,listed,other,https://web.archive.org/web/20260218002517/https://www.astonmartinf1.com/en-GB/partners,,,
+Audi,match,ic! berlin,Official Partner,ic! berlin,Official/Supplier,other,private,other,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,
+Audi,match,ElevenLabs,Official Partner,ElevenLabs,Official/Supplier,other,private,other,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,
+Audi,match,Camozzi,Official Partner,Camozzi,Official/Supplier,other,private,other,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,
+Audi,match,Aleph,Official Partner,Aleph,Official/Supplier,other,private,other,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,
+Audi,match,Piquadro,Official Supplier,Piquadro,Official/Supplier,other,listed,other,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,
+Audi,match,Bp & Castrol,Principal Partner,bp / Castrol,Principal Partner,top,listed,top,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,
+Audi,match,Nexo,Official Partner,Nexo,Official/Supplier,other,private,other,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,
+Audi,match,Gillette,Official Partner,"Gillette (Braun, Venus)",Official/Supplier,other,listed,other,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,
+Audi,match,Hyatt,Official Partner,World of Hyatt,Official/Supplier,other,listed,other,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,
+Audi,match,NinjaOne,Official Partner,NinjaOne,Official/Supplier,other,private,other,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,
+Audi,match,Revolut,Title Partner,Revolut,Title,title,private,title,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,title from FIA entry name (R2)
+Audi,match,Paulaner,Official Supplier,Paulaner,Official/Supplier,other,private,other,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,
+Audi,match,Perk,Official Partner,Perk,Official/Supplier,other,private,other,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,
+Audi,match,Visit Qatar,Principal Partner,Visit Qatar,Principal Partner,top,state,top,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,
+Audi,match,adidas,Official Partner,adidas,Official/Supplier,other,listed,other,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,
+Audi,match,Extreme Networks,Official Partner,Extreme Networks,Official/Supplier,other,listed,other,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,,,
+Audi,not_on_snapshot,,,Audi,Works/Title,owner_pu,owner,,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,20260317035806: no,20260607234159: no,owner or PU maker: not expected on a partner page (R3)
+Audi,not_on_snapshot,,,Pirelli,Official/Supplier,other,series,,https://web.archive.org/web/20260219041643/https://www.audif1.com/en/partners,20260317035806: no,20260607234159: yes,F1-level partner: excluded anyway (R9)
+Cadillac,match,TWG AI,,TWG AI,Official/Technical,other,owner,other,https://web.archive.org/web/20260217054813/https://www.cadillacf1team.com/partners,,,
+Cadillac,match,Claro,Official Telecommunications Partner,Claro,Official/Technical,other,listed,other,https://web.archive.org/web/20260217054813/https://www.cadillacf1team.com/partners,,,
+Cadillac,match,Core Scientific,Official Data Center Partner,Core Scientific,Official/Technical,other,listed,other,https://web.archive.org/web/20260217054813/https://www.cadillacf1team.com/partners,,,
+Cadillac,match,IFS,Official Technology Partner,IFS,Official/Technical,other,private,other,https://web.archive.org/web/20260217054813/https://www.cadillacf1team.com/partners,,,
+Cadillac,match,Jim Beam,Official Spirits Partner,Jim Beam,Official/Technical,other,private,other,https://web.archive.org/web/20260217054813/https://www.cadillacf1team.com/partners,,,
+Cadillac,match,Tenneco,Official Technical Partner,Tenneco,Official/Technical,other,private,other,https://web.archive.org/web/20260217054813/https://www.cadillacf1team.com/partners,,,
+Cadillac,match,Tommy Hilfiger,Official Apparel Partner,Tommy Hilfiger,Official/Technical,other,listed,other,https://web.archive.org/web/20260217054813/https://www.cadillacf1team.com/partners,,,
+Cadillac,match,Pirelli,Official Tyre Supplier,Pirelli,Official/Technical,other,series,other,https://web.archive.org/web/20260217054813/https://www.cadillacf1team.com/partners,,,
+Cadillac,match,Alpinestars,Technical Racewear Supplier,Alpinestars,Official/Technical,other,private,other,https://web.archive.org/web/20260217054813/https://www.cadillacf1team.com/partners,,,
+Cadillac,not_on_snapshot,,,General Motors,Owner,owner_pu,owner,,https://web.archive.org/web/20260217054813/https://www.cadillacf1team.com/partners,20260309030358: no,20260610153938: no,owner or PU maker: not expected on a partner page (R3)
+Cadillac,not_on_snapshot,,,TWG Motorsports,Owner,owner_pu,owner,,https://web.archive.org/web/20260217054813/https://www.cadillacf1team.com/partners,20260309030358: no,20260610153938: no,owner or PU maker: not expected on a partner page (R3)
+Ferrari,unverified,,,Ferrari N.V.,Owner,owner_pu,owner,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,HP,Title,title,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Shell,Premium,top,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,UniCredit,Premium,top,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,IBM,Premium,top,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,CEVA Logistics,Premium,top,private,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Puma,Premium,top,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,ZYN,Premium,top,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Ambipar,Team/Official,other,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,BingX,Team/Official,other,private,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Peroni Nastro Azzurro 0.0%,Team/Official,other,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Richard Mille,Team/Official,other,private,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Bitdefender,Team/Official,other,private,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,DXC Technology,Team/Official,other,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Genesys,Team/Official,other,private,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,ZCG,Team/Official,other,private,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Vantage,Team/Official,other,private,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Aon,Team/Official,other,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Ray-Ban,Team/Official,other,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Chivas Regal,Team/Official,other,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,G.H. Mumm,Team/Official,other,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Espacio,Team/Official,other,private,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,VistaJet,Team/Official,other,private,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Marina Bay Sands,Team/Official,other,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,SkinCeuticals,Team/Official,other,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,WHOOP,Team/Official,other,private,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Technogym,Team/Official,other,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,IVECO,Team/Official,other,owner,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Ecopol,Team/Official,other,private,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,PUBG Mobile,Team/Official,other,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,S.Pellegrino,Team/Official,other,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Pirelli,Technical,supplier,series,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Brembo,Technical,supplier,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,SKF,Technical,supplier,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Garrett,Technical,supplier,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Öhlins,Technical,supplier,private,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,NGK,Technical,supplier,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Riedel,Technical,supplier,private,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Bell,Technical,supplier,listed,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,Sabelt,Technical,supplier,private,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Ferrari,unverified,,,BBS,Technical,supplier,check,,https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners,,,R1 cannot be applied: no archived partner list (page content is rendered in the browser)
+Haas,match,TGR Logo,Partners,TOYOTA GAZOO Racing (TGR),Title,title,listed,title,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,title from FIA entry name (R2)
+Haas,match,IC logo,Partners,IC,Principal/Official/Technical (merged),other,private,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Haas Automation,Partners,Haas Automation,Principal/Official/Technical (merged),other,owner,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Play n Go,Partners,Play'n GO,Principal/Official/Technical (merged),other,private,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Alpinestars,Partners,Alpinestars,Principal/Official/Technical (merged),other,private,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Castore,Partners,Castore,Principal/Official/Technical (merged),other,private,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Comm Scope,Partners,CommScope,Principal/Official/Technical (merged),other,check,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Fix Network logo,Partners,Fix Network,Principal/Official/Technical (merged),other,private,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Haas Tooling.com,Partners,Haas Tooling,Principal/Official/Technical (merged),other,owner,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Infobip,Partners,Infobip,Principal/Official/Technical (merged),other,private,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,MGM Rewards logo,Partners,MGM Rewards,Principal/Official/Technical (merged),other,listed,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Mphasis,Partners,Mphasis,Principal/Official/Technical (merged),other,listed,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,New Era,Partners,New Era,Principal/Official/Technical (merged),other,private,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Orion180,Partners,Orion180,Principal/Official/Technical (merged),other,private,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Pirelli,Partners,Pirelli,Principal/Official/Technical (merged),other,series,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Rukus Networks logo,Partners,Ruckus,Principal/Official/Technical (merged),other,listed,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Schuberth,Partners,Schuberth,Principal/Official/Technical (merged),other,private,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Champagne Taittinger,Partners,Taittinger,Principal/Official/Technical (merged),other,private,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Travis Mathew,Partners,TravisMathew,Principal/Official/Technical (merged),other,listed,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,UCM logo,Partners,UChicago Medicine,Principal/Official/Technical (merged),other,private,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Vellamo Water logo,Partners,Vellamo Water,Principal/Official/Technical (merged),other,private,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+Haas,match,Zoomex,Partners,Zoomex,Principal/Official/Technical (merged),other,private,other,https://web.archive.org/web/20260217202710/https://www.haasf1team.com/partners,,,
+McLaren,unverified,,,Mastercard,Title,title,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,OKX,Principal & Major,top,private,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Google,Principal & Major,top,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,British American Tobacco,Principal & Major,top,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,DP World,Principal & Major,top,private,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Cisco,Principal & Major,top,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Dell Technologies,Principal & Major,top,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Goldman Sachs,Principal & Major,top,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Allwyn,Official/Technical,other,private,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Etihad Airways,Official/Technical,other,state,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Puma,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Reiss,Official/Technical,other,private,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Monster Energy,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Jack Daniel's,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Hilton,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,TUMI,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Richard Mille,Official/Technical,other,private,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,FxPro,Official/Technical,other,private,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Deloitte,Official/Technical,other,private,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,CNBC,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Ashurst,Official/Technical,other,private,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,KAUST,Official/Technical,other,state,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Splunk,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Alteryx,Official/Technical,other,private,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Smartsheet,Official/Technical,other,private,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Medallia,Official/Technical,other,private,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Arrow Electronics,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,AkzoNobel-Sikkens,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,DeWalt,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Okta,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Greene Tweed,Official/Technical,other,private,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,T-Mobile,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,LEGO,Official/Technical,other,private,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Iron Mountain,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Workday,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Groq,Official/Technical,other,private,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Rubrik,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Ecolab,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Schneider Electric,Official/Technical,other,listed,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+McLaren,unverified,,,Pirelli,Official/Technical,other,series,,,,,R1 cannot be applied: no archived partner list (no snapshot of a partner index page)
+Mercedes,match,petronas,Title Partner,PETRONAS,Title,title,state,title,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,title from FIA entry name (R2)
+Mercedes,match,crowd strike,Principal Partner,CrowdStrike,Principal,top,listed,top,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,ineos,Principal Partner,INEOS,Principal,top,owner,top,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,microsoft,Principal Partner,Microsoft,Principal,top,listed,top,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,adidas,Team Partners,adidas,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,Snapdragon,Team Partners,Qualcomm Snapdragon,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,TeamViewer,Team Partners,TeamViewer,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,Solera,Team Partners,Solera,Team/Technical,other,private,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,Hewlett Packard Enterprise,Team Partners,Hewlett Packard Enterprise,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,UBS,Team Partners,UBS,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,Meta AI,Team Partners,Meta AI,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,Nu,Team Partners,Nu,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,WhatsApp,Team Partners,WhatsApp,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,SAP,Team Partners,SAP,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,G42,Team Partners,G42,Team/Technical,other,private,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,Signify,Team Partners,Signify,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,Marriott Bonvoy,Team Partners,Marriott Bonvoy,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,AMD,Team Partners,AMD,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,Einhell,Team Partners,Einhell,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,IWC Schaffhausen,Team Partners,IWC Schaffhausen,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,Akkodis,Team Partners,Akkodis,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,Sherwin Williams,Team Partners,Sherwin-Williams,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,Nasdaq,Team Partners,Nasdaq,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,PepsiCo,Team Partners,PepsiCo,Team/Technical,other,listed,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,Endless,Team Suppliers,Endless,Team/Technical,other,private,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,Pirelli,Team Suppliers,Pirelli,Team/Technical,other,series,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,Mous,Team Suppliers,Mous,Team/Technical,other,private,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,match,BetterUp,Regional Partners,BetterUp,Team/Technical,other,private,other,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,,,
+Mercedes,not_on_snapshot,,,Mercedes-Benz Group,Owner,owner_pu,owner,,https://web.archive.org/web/20260213163208/https://www.mercedesamgf1.com/partners,20260312131513: no,20260608052333: no,owner or PU maker: not expected on a partner page (R3)
+Racing Bulls,match,vcarb visa partner,Title Partners,Visa,Title,title,listed,title,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,title from FIA entry name (R2)
+Racing Bulls,match,vcarb cash app partner,Title Partners,Cash App,Title,title,listed,title,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,title from FIA entry name (R2)
+Racing Bulls,match,Airtasker,Team Partners,Airtasker,Official/Technical,other,listed,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,Confluent,Team Partners,Confluent,Official/Technical,other,listed,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,Dynatrace,Team Partners,Dynatrace,Official/Technical,other,listed,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,Ford,Team Partners,Ford,PU,owner_pu,owner,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,Hahnair,Team Partners,Hahn Air,Official/Technical,other,private,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,HUGO,Team Partners,Hugo,Official/Technical,other,listed,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,HUGO Eyewear,Team Partners,Hugo Eyewear,Official/Technical,other,listed,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,"Mobil 1, Mobil",Team Partners,Mobil 1,Official/Technical,other,listed,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,NEFT,Team Partners,NEFT Vodka,Official/Technical,other,private,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,Nouryon,Team Partners,Nouryon,Official/Technical,other,private,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,Randstad,Team Partners,Randstad,Official/Technical,other,listed,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,RebelDot,Team Partners,RebelDot,Official/Technical,other,private,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,Roboze,Team Partners,Roboze,Official/Technical,other,private,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,Siemens,Team Partners,Siemens,Official/Technical,other,listed,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,Student.com,Team Partners,Student.com,Official/Technical,other,private,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,TUDOR,Team Partners,Tudor,Official/Technical,other,private,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,XMTrading,Team Partners,XMTrading,Official/Technical,other,private,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,match,Yugo,Team Partners,Yugo,Official/Technical,other,private,other,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,,,
+Racing Bulls,not_on_snapshot,,,Red Bull GmbH,Owner,owner_pu,owner,,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,20260307182340: no,20260619221715: no,owner or PU maker: not expected on a partner page (R3)
+Racing Bulls,not_on_snapshot,,,Pirelli,Official/Technical,other,series,,https://web.archive.org/web/20260213214428/https://www.visacashapprb.com/int-en/partners,20260307182340: no,20260619221715: no,F1-level partner: excluded anyway (R9)
+Red Bull,match,rbr oracle title partner,Title Partner,Oracle,Title,title,listed,title,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,title from FIA entry name (R2)
+Red Bull,match,Armor All®,Team Partners,Armor All,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Athletic Propulsion Labs,Team Partners,Athletic Propulsion Labs,Official/Technical,other,private,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,AvaTrade,Team Partners,AvaTrade,Official/Technical,other,private,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Carlyle,Team Partners,Carlyle,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Castore,Team Partners,Castore,Official/Technical,other,private,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Gate,Team Partners,Gate.io,Official/Technical,other,private,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Hard Rock,Team Partners,Hard Rock International,Official/Technical,other,private,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Heineken,Team Partners,Heineken,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Maui Jim,Team Partners,Maui Jim,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,mophie,Team Partners,mophie,Official/Technical,other,private,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,New Era,Team Partners,New Era,Official/Technical,other,private,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Pepe Jeans,Team Partners,Pepe Jeans,Official/Technical,other,private,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Philips Professional Displays,Team Partners,Philips,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Pirelli,Team Partners,Pirelli,Official/Technical,other,series,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Rauch,Team Partners,Rauch,Official/Technical,other,private,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Rokt,Team Partners,Rokt,Official/Technical,other,private,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,TAG Heuer,Team Partners,TAG Heuer,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Visa,Team Partners,Visa,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,YETI,Team Partners,YETI,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,1Password,Technical Partners,1Password,Official/Technical,other,private,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Ansys,Technical Partners,Ansys,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,AT&T,Technical Partners,AT&T,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,DMG MORI,Technical Partners,DMG Mori,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Esso,Technical Partners,Esso,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Hexagon,Technical Partners,Hexagon,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Mobil 1,Technical Partners,Mobil 1,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Neat,Technical Partners,Neat,Official/Technical,other,private,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,PWR,Technical Partners,PWR,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Siemens,Technical Partners,Siemens,Official/Technical,other,listed,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,match,Sparco,Technical Partners,Sparco,Official/Technical,other,private,other,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,,,
+Red Bull,not_on_snapshot,,,Red Bull GmbH,Owner,owner_pu,owner,,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,20260312071448: no,20260607095114: no,owner or PU maker: not expected on a partner page (R3)
+Red Bull,not_on_snapshot,,,Ford,PU,owner_pu,owner,,https://web.archive.org/web/20260213224309/https://www.redbullracing.com/int-en/partners,20260312071448: no,20260607095114: no,owner or PU maker: not expected on a partner page (R3)
+Williams,match,atlassian,Partners,Atlassian,Title,title,listed,title,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,title from FIA entry name (R2)
+Williams,match,komatsu,Partners,Komatsu,Official/Technical,other,listed,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,barclays,Partners,Barclays,Official/Technical,other,listed,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,claude,Partners,Anthropic (Claude),Official/Technical,other,private,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,kraken,Partners,Kraken,Official/Technical,other,private,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,bny,Partners,BNY,Official/Technical,other,listed,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,gulf,Partners,Gulf Oil,Official/Technical,other,private,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,betway,Partners,Betway,Official/Technical,other,listed,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,nmc,Partners,NMC,Official/Technical,other,private,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,vast data,Partners,VAST Data,Official/Technical,other,private,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,stephens,Partners,Stephens,Official/Technical,other,private,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,wilkinson sword,Partners,Wilkinson Sword,Official/Technical,other,listed,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,duracell,Partners,Duracell,Official/Technical,other,listed,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,jackpot city,Partners,Jackpot City Casino,Official/Technical,other,private,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,airia,Partners,Airia,Official/Technical,other,private,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,brillio,Partners,Brillio,Official/Technical,other,private,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,keeper security,Partners,Keeper Security,Official/Technical,other,private,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,nuveen,Partners,Nuveen,Official/Technical,other,private,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,zoox,Partners,Zoox,Official/Technical,other,listed,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,dorilton ventures,Partners,Dorilton Ventures,Owner,owner_pu,owner,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,new era,Partners,New Era,Official/Technical,other,private,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,pirelli,Partners,Pirelli,Official/Technical,other,series,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,spinal injuries association,Partners,SIA,Official/Technical,other,private,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,
+Williams,match,sparco,Partners,Sparco,Official/Technical,other,private,other,https://web.archive.org/web/20260209144532/https://www.williamsf1.com/partners,,,

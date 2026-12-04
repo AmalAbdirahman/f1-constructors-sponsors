@@ -33,7 +33,9 @@ portfolio project. Honest methods and no overclaiming matter more than polish.
   fails), plotly for charts (self-contained HTML), pytest.
 - `data/ref/sponsors.csv`: the sponsor universe and the hand-maintained source
   of truth. Columns: `team, source_tier, tier, sponsor, status, issuer,
-  ticker, note` (later: `snapshot_url`).
+  ticker, note, snapshot_url` (snapshot_url added in Stage 2;
+  empty for Ferrari and McLaren, which R1 cannot verify). Rows removed in
+  Stage 2 are kept in `data/ref/removed_sponsors.csv` with the reason.
   `status` ∈ {listed, private, owner, series, state, check}.
   `tier` ∈ {title, top, other, supplier, owner_pu}.
 - `data/ref/calendar.csv`: 2026 race calendar (round, name, race date, sprint

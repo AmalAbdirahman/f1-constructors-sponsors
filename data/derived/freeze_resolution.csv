@@ -1,0 +1,33 @@
+team,sponsor,current,proposal,rule,evidence,source_url
+Alpine,Adobe,listed ADBE top,exclude (remove row),R6,"not on 1 Mar, 17 Mar or 18 May captures; deal announced 22 Oct 2026, starts 2027",https://news.adobe.com/news/2026/10/adobe-bwt-alpine-formula-one-team-partner
+Alpine,Valvoline,listed 2222.SR other,"exclude at Alpine (Valvoline Global, an Aramco brand; Aston Martin row unchanged)",R6,"not on any capture to 18 May; deal starts Italian GP, Sept 2026",https://www.alpinef1.com/news/new-partnership-with-valvoline
+Alpine,Skip,listed ULVR.L other,exclude,R1,"not on 1 Mar, 17 Mar or 18 May captures; announcement date not found",https://www.alpinef1.com/news/skip-joins-as-regional-partner
+Alpine,Mercado Libre,listed MELI other,DECISION: exclude under literal R1,R1,"2025 partner; renewal announced on the eve of the Australian GP; absent from 1 Mar snapshot, present 17 Mar",https://alpinef1.com/news/mercado-libre-renews-as-team-partner
+Alpine,SEALSQ,missing,"add: listed LAES, other (Team Partner); Stage 1 warn (one unconfirmed >25% move)",R1 R2,on 1 Mar snapshot; joined Nov 2025,https://www.alpinef1.com/news/sealsq-team-partner-announcement
+Alpine,Claro,missing,"add: listed AMXB.MX (America Movil), other (Team Partner); Stage 1 pass",R1 R4,on 1 Mar snapshot; same issuer as the Cadillac Claro row,https://www.alpinef1.com/partners/team-partner-claro
+Alpine,BlockDAG,missing,add: private,R1,"on 1 Mar snapshot; token project, no listed equity",https://www.alpinef1.com/news/new-partner-blockdag
+Alpine,The Venetian Resort / D3O,private,exclude (no index effect),R1,not on 1 Mar snapshot; on 18 May capture,snapshot
+Aston Martin,Circle,listed CRCL other,"table error: replace with Circle8, private",R1,"page shows Circle8 (IT recruitment) on 18 Feb, 14 Mar, 9 Jun; no capture shows Circle Internet Group",https://www.astonmartinf1.com/en-GB/news/announcement/aston-martin-aramco-finds-perfect-match-with-circle8
+Aston Martin,Ogio,listed CALY other,exclude,R1,"not on 18 Feb, 14 Mar or 9 Jun captures (partner since 2021; apparently ended before 2026)",snapshot
+Aston Martin,BK8 News,private,exclude (no index effect),R1,not on any 2026 capture,snapshot
+Aston Martin,Celsius,missing,"add: listed CELH, other (Global Partner); Stage 1 pass",R1,on 18 Feb snapshot; announced 23 Jan 2026,https://www.astonmartinf1.com/en-GB/news/announcement/aston-martin-aramco-and-celsius-enter-multi-year-global-partnership
+Aston Martin,"CoinPayments, Breitling, Eight Sleep, Circle8",missing,add: private,R1,on 18 Feb snapshot,https://www.astonmartinf1.com/en-GB/news/announcement/coinpayments-becomes-global-partner-of-aston-martin-aramco
+Aston Martin,Cognizant,listed CTSH top,tier top -> other,R2,page labels: Principal Partner (Ma'aden only) above Premium; Cognizant under Premium,snapshot
+Aston Martin,NetApp,listed NTAP top,tier top -> other,R2,listed under Global Partners,snapshot
+Audi,bp / Castrol,listed BP.L other,tier other -> top,R2,labelled Principal Partner on 19 Feb snapshot,snapshot
+Audi,Visit Qatar,state other,tier other -> top (no index effect: state),R2,labelled Principal Partner,snapshot
+Audi,Glasurit,listed BAS.DE other,DECISION: exclude under literal R1,R1,announced 5 Mar 2026 (before freeze) but absent from 19 Feb snapshot; present 17 Mar,https://contenthub.audif1.com/en/releases/glasurit-becomes-exclusive-paint-supplier-of-audi-revolut-f1-team-for-2026-debut-151
+Audi,Bell Helmets,listed RFG.MI other,exclude,R1,"not on 19 Feb, 17 Mar or 7 Jun captures",snapshot
+Audi,"Libertex, Sabelt, JigSpace, Specialized, Mammoet, Ohlins",private,exclude (no index effect),R1,not on 19 Feb snapshot,snapshot
+Cadillac,3M,listed MMM other,exclude,R6,announced 30 Jun 2026,https://news.3m.com/2026-06-30-3M-joins-Cadillac-Formula-1-R-Team-as-Official-Material-Science-Partner-to-accelerate-racing-performance
+Cadillac,Frontieras North America,private,exclude (no index effect),R1,not on any capture to 10 Jun,snapshot
+Haas,Bradesco,listed BBDC4.SA other,exclude,R6,"announced 5 Nov 2026, valid from 2027",https://www.sportbusiness.com/news/camara-debut-unlocks-bradesco-deal-for-haas/
+Haas,"MoneyGram, Tricorp, Singha",private,exclude (no index effect),R1,not on 17 Feb snapshot,snapshot
+Racing Bulls,Piquadro,listed PQ.MI other,table error: remove (moved to Audi for 2026; Audi row stays),R1,not on any RB capture; on Audi 19 Feb snapshot,https://www.blackbookmotorsport.com/news/f1-audi-piquadro-luggage-partner-sponsorship-january-2026/
+Racing Bulls,"Cefla, Riedel",private,exclude (no index effect),R1,not on 13 Feb snapshot,snapshot
+Red Bull,Clear (Unilever),listed ULVR.L other,DECISION: exclude under literal R1,R1,"announced 21 Jan 2026 but absent from 13 Feb, 12 Mar and 7 Jun captures",https://cosmeticsbusiness.com/unilevers-clear-partners-with-oracle-red-bull-racing-team
+Red Bull,Indeed,listed 6098.T other,exclude,R6,"announced ahead of round 2 (Shanghai); absent 13 Feb, present 12 Mar",https://www.redbullracing.com/int-en/oracle-red-bull-racing-and-indeed-announce-new-partnership
+Red Bull,DAMAC Properties,private,exclude (no index effect),R1,not on 13 Feb snapshot,snapshot
+Williams,"Estrella Galicia 0,0, Girard-Perregaux",private,exclude (no index effect),R1,not on 9 Feb snapshot,snapshot
+Ferrari,all 41 rows,unverified,DECISION: flag team; keep table list or use a dated press source,R1,"archived pages are a client-rendered shell; captures 2 Jan, 23 Jan (it-IT), 10 Nov",https://web.archive.org/web/20260102200146/https://www.ferrari.com/en-EN/formula1/partners
+McLaren,all 40 rows,unverified,DECISION: flag team; keep table list or use a dated press source,R1,no archived partner index page; per-partner subpages lack tiers and mix series,snapshot
