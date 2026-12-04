@@ -102,3 +102,9 @@ def test_short_forms_and_parentheticals() -> None:
     assert ct.name_score("BNY", "The Bank of New York Mellon Corporation") == 1.0
     assert ct.name_score("Allwyn AG (formerly OPAP)", "Allwyn AG") == 1.0
     assert ct.name_score("HP Inc.", "Hewlett Packard Enterprise Company") < ct.NAME_MIN
+
+
+def test_local_dates_keep_the_exchange_date() -> None:
+    idx = pd.Index(["2026-03-06 00:00:00+01:00", "2026-03-06 00:00:00+09:00",
+                    "2026-03-06 00:00:00-05:00"])
+    assert list(ct.local_dates(idx)) == [pd.Timestamp("2026-03-06")] * 3

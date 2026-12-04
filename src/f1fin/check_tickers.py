@@ -137,6 +137,13 @@ def name_score(issuer: str, long_name: str) -> float:
     return round(best, 2)
 
 
+def local_dates(index: pd.Index) -> pd.DatetimeIndex:
+    """Exchange-local calendar dates from Yahoo timestamps such as
+    '2026-03-06 00:00:00+01:00'. Converting to UTC first would shift every
+    European and Asian session back one day, so keep the local date part."""
+    return pd.DatetimeIndex(pd.to_datetime(index.astype(str).str[:10]))
+
+
 def weekmask_for(ticker: str) -> str:
     return WEEKMASK_TADAWUL if ticker.endswith(".SR") else WEEKMASK_DEFAULT
 
@@ -237,7 +244,7 @@ def fetch_yf(ticker: str, refresh: bool) -> tuple[dict, pd.DataFrame]:
         info_path.write_text(json.dumps(info, default=str), encoding="utf-8")
         time.sleep(0.5)
     hist = pd.read_csv(hist_path, index_col=0)
-    hist.index = pd.to_datetime(hist.index, utc=True).tz_localize(None).normalize()
+    hist.index = local_dates(hist.index)
     info = json.loads(info_path.read_text(encoding="utf-8"))
     return info, hist
 
