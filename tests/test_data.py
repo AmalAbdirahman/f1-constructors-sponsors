@@ -101,3 +101,18 @@ def test_off_peg_flags_a_wandering_pegged_rate() -> None:
     assert dt.off_peg("USDSAR=X", pd.Series([3.75, 3.751, 3.749, 3.75], index=idx)) == ""
     assert "2 of 4 days" in dt.off_peg("USDSAR=X", pd.Series([3.75, 3.64, 3.79, 3.75], index=idx))
     assert dt.off_peg("EURUSD=X", pd.Series([1.0, 2.0, 3.0, 4.0], index=idx)) == ""
+
+
+# ---------- finish-day settlement (Stage 6 audit) ----------
+
+def test_settle_time_is_next_day_0200_utc() -> None:
+    assert dt.settle_time(pd.Timestamp("2026-12-04")) == pd.Timestamp("2026-12-05 02:00", tz="UTC")
+
+
+def test_cache_written_before_settlement_is_refetched_once_settled() -> None:
+    d = (pd.Timestamp("2026-12-04"),)
+    early = pd.Timestamp("2026-12-04 21:46", tz="UTC")  # the Stage 5 build
+    assert not dt.cache_predates_settlement(early, pd.Timestamp("2026-12-04 23:00", tz="UTC"), d)
+    assert dt.cache_predates_settlement(early, pd.Timestamp("2026-12-05 03:00", tz="UTC"), d)
+    late = pd.Timestamp("2026-12-05 02:30", tz="UTC")
+    assert not dt.cache_predates_settlement(late, pd.Timestamp("2026-12-06", tz="UTC"), d)

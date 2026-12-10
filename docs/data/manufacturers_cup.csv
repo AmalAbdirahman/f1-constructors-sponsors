@@ -1,9 +1,9 @@
-position,issuer,ticker,currency,tr_usd,tr_local,teams_owned_or_affiliated,pu_supplied_to,start_date,end_date,flags
-1,Honda Motor,7267.T,JPY,0.289029,0.314877,Aston Martin,Aston Martin,2026-03-06,2026-12-04,
-2,Ferrari N.V.,RACE.MI,EUR,0.174693,0.258868,Ferrari,"Ferrari, Haas, Cadillac",2026-03-06,2026-12-04,
-3,General Motors,GM,USD,0.126816,0.126816,Cadillac,,2026-03-06,2026-12-04,
-4,Ford Motor,F,USD,0.021489,0.021489,"Racing Bulls, Red Bull","Red Bull, Racing Bulls",2026-03-06,2026-12-04,
-5,Iveco Group,IVG.MI,EUR,-0.000356,0.071276,Ferrari,,2026-03-06,2026-12-04,
-6,Renault,RNO.PA,EUR,-0.062844,0.004310,Alpine,,2026-03-06,2026-12-04,
-7,Volkswagen AG,VOW3.DE,EUR,-0.292009,-0.241277,Audi,Audi,2026-03-06,2026-12-04,
-8,Mercedes-Benz Group,MBG.DE,EUR,-0.316732,-0.267771,Mercedes,"Mercedes, McLaren, Williams, Alpine",2026-03-06,2026-12-04,
+position,issuer,ticker,currency,tr_usd,tr_local,teams_owned_or_affiliated,pu_supplied_to,why_in_cup,start_date,end_date,flags
+1,Honda Motor,7267.T,JPY,0.287090,0.314877,Aston Martin,Aston Martin,Builds engines; owns no team,2026-03-06,2026-12-04,
+2,Ferrari N.V.,RACE.MI,EUR,0.172661,0.258868,Ferrari,"Ferrari, Haas, Cadillac","Is the Ferrari team, and builds engines",2026-03-06,2026-12-04,
+3,General Motors,GM,USD,0.129308,0.129308,Cadillac,,Co-owns the Cadillac team; Cadillac runs Ferrari engines in 2026,2026-03-06,2026-12-04,
+4,Ford Motor,F,USD,0.021489,0.021489,"Racing Bulls, Red Bull","Red Bull, Racing Bulls",Engine partner (Red Bull Ford power units); owns no team,2026-03-06,2026-12-04,
+5,Iveco Group,IVG.MI,EUR,-0.002085,0.071276,Ferrari,,"Owner affiliate (A5): Exor, Ferrari's largest shareholder, held 27% of Iveco at the freeze; also on Ferrari's partner list",2026-03-06,2026-12-04,
+6,Renault,RNO.PA,EUR,-0.064465,0.004310,Alpine,,Owns Alpine; Alpine runs Mercedes engines from 2026,2026-03-06,2026-12-04,
+7,Volkswagen AG,VOW3.DE,EUR,-0.293234,-0.241277,Audi,Audi,"Owns Audi, which builds its own engines",2026-03-06,2026-12-04,
+8,Mercedes-Benz Group,MBG.DE,EUR,-0.317914,-0.267771,Mercedes,"Mercedes, McLaren, Williams, Alpine","Owns a third of the Mercedes team, and builds engines",2026-03-06,2026-12-04,

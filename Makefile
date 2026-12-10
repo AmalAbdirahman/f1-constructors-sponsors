@@ -8,9 +8,10 @@ all: data returns site
 data:
 	PYTHONPATH=src $(PYTHON) -m f1fin.data
 
-# Stage 4: returns engine -> data/derived/
+# Stage 4: returns engine -> data/derived/. Refuses to run before the finish day
+# settles (next day 02:00 UTC); add ARGS=--allow-unsettled for a labelled preview.
 returns:
-	PYTHONPATH=src $(PYTHON) -m f1fin.returns
+	PYTHONPATH=src $(PYTHON) -m f1fin.returns $(ARGS)
 
 # Stage 5: generate the GitHub Pages site in docs/
 site:

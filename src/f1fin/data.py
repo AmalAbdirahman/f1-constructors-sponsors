@@ -33,6 +33,14 @@ REPORT = ROOT / "data" / "derived" / "data_quality.md"
 FETCH_FROM = "2026-01-01"  # Stage 3: cover 2026-01-01 to the latest close
 START = pd.Timestamp("2026-03-06")  # RULES: start (last close on or before)
 PROVISIONAL = pd.Timestamp("2026-12-04")  # RULES: provisional finish
+FINISH = {"provisional": PROVISIONAL,
+          "final": pd.Timestamp("2026-12-07")}  # A7: last close on or before
+# A finish day is "settled" once every close for it is final. The last markets
+# to close are New York equities (21:00 UTC) and spot FX, which Yahoo keeps
+# updating until the New York 17:00 roll (22:00 UTC in December). Allow a margin
+# for Yahoo publishing late closes. Stage 6 found a build at 21:46 UTC used
+# intraday FX and an unsettled Mexico close.
+SETTLE_LAG = pd.Timedelta(hours=26)  # finish day 00:00 UTC + 26h = next day 02:00 UTC
 BENCHMARK = "ACWI"  # RULES: Safety Car
 
 STALE_DAYS = 5  # identical closes on this many consecutive trading days or more
@@ -144,6 +152,27 @@ def fetch_fallback(ticker: str, refresh: bool = False) -> tuple[dict, pd.DataFra
     return info, hist
 
 
+def settle_time(day: pd.Timestamp) -> pd.Timestamp:
+    """UTC time after which every close for `day` is final."""
+    return pd.Timestamp(day.date(), tz="UTC") + SETTLE_LAG
+
+
+def now_utc() -> pd.Timestamp:
+    return pd.Timestamp.now(tz="UTC")
+
+
+def cache_predates_settlement(written: pd.Timestamp, now: pd.Timestamp,
+                              finishes=tuple(FINISH.values())) -> bool:
+    """True if a cache file was written before a finish day settled and that day
+    has settled since: its last rows may hold intraday values, so re-download."""
+    return any(written < settle_time(d) <= now for d in finishes)
+
+
+def cache_is_stale(path: Path) -> bool:
+    written = pd.Timestamp(path.stat().st_mtime, unit="s", tz="UTC")
+    return cache_predates_settlement(written, now_utc())
+
+
 def has_placeholder_tail(hist: pd.DataFrame) -> bool:
     """Yahoo sometimes returns an empty row for a day whose close is not yet
     published. Such a row is re-downloaded, never filled."""
@@ -160,7 +189,7 @@ def fetch_prices(ticker: str, refresh: bool = False) -> tuple[dict, pd.DataFrame
     info_path = RAW_PX / f"{_safe(ticker)}.info.json"
     if hist_path.exists() and not refresh:
         cached = pd.read_csv(hist_path, index_col=0)
-        refresh = has_placeholder_tail(cached)
+        refresh = has_placeholder_tail(cached) or cache_is_stale(hist_path)
     if refresh or not hist_path.exists():
         t = yf.Ticker(ticker)
         hist = _retry(lambda: t.history(start=FETCH_FROM, auto_adjust=False, actions=True))
@@ -182,6 +211,8 @@ def fetch_fx(symbol: str, refresh: bool = False) -> pd.DataFrame:
     import yfinance as yf
 
     path = RAW_FX / f"{_safe(symbol)}.csv"
+    if path.exists() and not refresh:
+        refresh = cache_is_stale(path)
     if refresh or not path.exists():
         hist = _retry(lambda: yf.Ticker(symbol).history(start=FETCH_FROM, auto_adjust=False))
         if hist is None or hist.empty:
@@ -283,6 +314,8 @@ def check_prices(q: Quality, info: dict, hist: pd.DataFrame) -> Quality:
 def fetch_ecb(ccys: list[str], refresh: bool = False) -> pd.DataFrame:
     """ECB reference rates, units of currency per EUR, one column per currency."""
     path = RAW_FX / "ecb_reference_rates.csv"
+    if path.exists() and not refresh:
+        refresh = cache_is_stale(path)
     if refresh or not path.exists():
         url = ECB_URL.format(ccys="+".join(sorted(set(ccys) | {"USD"})), start=FETCH_FROM)
         req = urllib.request.Request(url, headers=UA)

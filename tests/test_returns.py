@@ -172,3 +172,81 @@ def test_team_lines_r5_a2() -> None:
     assert list(lines.index) == ["Aramco", "X"]  # one line per issuer, private excluded
     assert lines.loc["Aramco", "tier"] == "title"  # A2: highest tier
     assert lines.loc["X", "tier"] == "other"  # R2: supplier counts as other
+
+
+# ---------- R8, R2 verification, A9, early ends, sensitivity (Stage 6 audit) ----------
+
+def test_team_row_r8_threshold_and_unverified_tiers() -> None:
+    two = rt.team_row("T", ["a", "b"], ["title", "other"], [0.1, 0.3], [0.1, 0.3], True)
+    three = rt.team_row("T", ["a", "b", "c"], ["title", "top", "other"], [0.1, 0.2, 0.3],
+                        [0.0, 0.0, 0.0], True)
+    assert not two["qualified"] and three["qualified"]  # R8: fewer than 3 -> did not qualify
+    assert two["ew_usd"] == pytest.approx(0.2)
+    # title 0.4/(0.4+0.2) = 2/3, other 1/3 (tier redistribution)
+    assert two["tw_usd"] == pytest.approx(2 / 3 * 0.1 + 1 / 3 * 0.3)
+    unver = rt.team_row("F", ["a", "b", "c"], ["title", "top", "other"], [0.1, 0.2, 0.3],
+                        [0.1, 0.2, 0.3], False)
+    assert np.isnan(unver["tw_usd"]) and np.isnan(unver["tw_local"])  # R2: no tier figure
+    assert unver["ew_usd"] == pytest.approx(0.2)
+
+
+def test_r1_unverified_teams_are_those_without_snapshot_urls() -> None:
+    sp = pd.DataFrame({"team": ["A", "A", "B", "C"], "status": ["listed", "private", "listed", "listed"],
+                       "snapshot_url": ["u", "", "", "u"]})
+    assert rt.r1_unverified_teams(sp) == {"B"}
+
+
+def test_expected_last_session_uses_market_weekmask() -> None:
+    fri = pd.Timestamp("2026-12-04")
+    assert rt.expected_last_session("MSFT", fri) == fri
+    assert rt.expected_last_session("2222.SR", fri) == pd.Timestamp("2026-12-03")  # Tadawul Sun-Thu
+    assert rt.expected_last_session("MSFT", pd.Timestamp("2026-12-06")) == fri  # Sunday
+
+
+def test_a9_stopped_trading_detected_and_carried() -> None:
+    idx = pd.bdate_range("2026-11-02", "2026-12-04")
+    close = pd.Series(1.0, index=idx)
+    close.loc["2026-11-19"] = 0.5
+    close.loc["2026-11-20":] = 0.5
+    vol = pd.Series(100.0, index=idx)
+    vol.loc["2026-11-20":] = 0  # 11 sessions without a trade
+    last = rt.last_traded_if_stopped(close, vol, "X", idx[-1], min_sessions=10)
+    assert last == pd.Timestamp("2026-11-19")
+    assert rt.last_traded_if_stopped(close, vol, "X", idx[-1], min_sessions=12) is None
+    vol.loc["2026-12-01"] = 5  # a trade inside the last 10 sessions: still trading
+    assert rt.last_traded_if_stopped(close, vol, "X", idx[-1], min_sessions=10) is None
+    tr = pd.Series(range(len(idx)), index=idx, dtype=float)
+    carried = rt.carry_from(tr, pd.Timestamp("2026-11-19"))
+    assert (carried.loc["2026-11-19":] == tr.loc["2026-11-19"]).all()
+    assert (carried.loc[:"2026-11-19"] == tr.loc[:"2026-11-19"]).all()
+
+
+def test_drop_one_positions_hand_example() -> None:
+    # A: 0.30, 0.00 -> 0.15; B: 0.10, 0.10 -> 0.10; C: 0.12 (one stock)
+    # Drop A's 0.30: A = 0.00 -> 3rd. Drop A's 0.00: A = 0.30 -> 1st. Max change 0.15.
+    st = pd.DataFrame({"team": ["A", "A", "B", "B", "C"], "tr_usd": [0.30, 0.0, 0.10, 0.10, 0.12]})
+    d = rt.drop_one_positions(st).set_index("team")
+    assert (d.loc["A", "pos_drop_one_best"], d.loc["A", "pos_drop_one_worst"]) == (1, 3)
+    assert d.loc["A", "max_change_drop_one"] == pytest.approx(0.15)
+    assert (d.loc["B", "pos_drop_one_best"], d.loc["B", "pos_drop_one_worst"]) == (3, 3)
+    assert d.loc["C", "max_change_drop_one"] == 0.0  # one stock: nothing to drop
+
+
+# ---------- settlement: clock AND every close published ----------
+
+def test_unsettled_until_clock_passes_and_every_close_is_published() -> None:
+    fri = pd.Timestamp("2026-12-04")
+    before = pd.Timestamp("2026-12-04 21:46", tz="UTC")  # Stage 5 build time
+    after = pd.Timestamp("2026-12-05 07:09", tz="UTC")  # Stage 6 rebuild time
+    pending = [f"close for 2026-12-04 {rt.PENDING_FLAG}; return runs to 2026-12-03"]
+    clean = {"MSFT": [], "PMNT": ["A9: delisted from NYSE American"]}
+    assert rt.unsettled_reasons(after, fri, clean) == []  # past the clock, all published
+    # Past the clock but closes still unpublished: the 5 Dec 07:09 build. Not settled.
+    r = rt.unsettled_reasons(after, fri, {**clean, "SAP.DE": pending, "MC.PA": pending})
+    assert len(r) == 1 and "2 tickers: MC.PA, SAP.DE" in r[0]
+    # Before the clock: not settled even with every close present.
+    assert len(rt.unsettled_reasons(before, fri, clean)) == 1
+    assert len(rt.unsettled_reasons(before, fri, {"SAP.DE": pending})) == 2
+    # Other flags (e.g. a holiday with no row) do not block settlement.
+    hol = {"X": ["no close for 2026-12-04 in the data; return runs to 2026-12-03"]}
+    assert rt.unsettled_reasons(after, fri, hol) == []

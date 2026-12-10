@@ -7,13 +7,14 @@ constants (CLAUDE.md rule 5). docs/ is generated: do not hand-edit it.
 from __future__ import annotations
 
 import html
+import json
+import re
 import shutil
 from datetime import date
 from pathlib import Path
 
 import pandas as pd
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
+from plotly.offline import get_plotlyjs
 
 from f1fin import returns as rt
 
@@ -26,11 +27,39 @@ CALENDAR = ROOT / "data" / "ref" / "calendar.csv"
 ACCENT = "#257de0"  # validated: passes lightness, CVD and contrast checks
 CONTEXT = "#d4d4d4"  # other teams, recessive
 SAFETY_CAR = "#555555"  # ACWI, dashed and labelled (not colour alone)
-WEEKEND = "rgba(85,85,85,0.13)"  # race weekend shading
+WEEKEND = "rgba(85,85,85,0.07)"  # race weekend shading
 TEXT, MUTED = "#191919", "#666666"
 
 NFA = ("This is a light-hearted index, not financial advice. It makes no claim "
        "that sponsorship affects share prices or that share prices affect races.")
+
+def rules_version(text: str) -> tuple[str, str]:
+    """Latest version in the RULES.md changelog and the amendment range, e.g. ("1.1", "A1-A10")."""
+    versions = re.findall(r"^- v(\d+\.\d+)", text, flags=re.M)
+    amends = sorted({int(n) for n in re.findall(r"^\*\*A(\d+) ", text, flags=re.M)})
+    span = f"A{amends[0]}&ndash;A{amends[-1]}" if amends else ""
+    return versions[-1], span
+
+
+def day_month(d: pd.Timestamp, year: bool = True) -> str:
+    return f"{d.day} {d.strftime('%B %Y' if year else '%B')}"
+
+
+def position_range(best, worst) -> str:
+    if pd.isna(best):
+        return ""
+    best, worst = int(best), int(worst)
+    return str(best) if best == worst else f"{best}&ndash;{worst}"
+
+
+SOURCE_NAMES = {"yfinance": "Yahoo Finance via yfinance", "stockanalysis": "StockAnalysis"}
+
+
+def overlapping_neighbours(st: pd.DataFrame) -> int:
+    """Neighbouring pairs in the standings whose drop-one position ranges overlap."""
+    b, w = st.pos_drop_one_best.astype(float).to_numpy(), st.pos_drop_one_worst.astype(float).to_numpy()
+    return int(sum(b[i + 1] <= w[i] for i in range(len(st) - 1)))
+
 
 DOWNLOADS = ["standings.csv", "stock_returns.csv", "manufacturers_cup.csv", "team_daily.csv"]
 
@@ -60,50 +89,202 @@ def race_weekends(start: pd.Timestamp, end: pd.Timestamp) -> list[tuple[str, str
     return out
 
 
-def build_chart(daily: pd.DataFrame, order: list[str], labels: dict[str, str],
-                start: pd.Timestamp, end: pd.Timestamp) -> str:
-    bench = [c for c in daily.columns if c.startswith("ACWI")][0]
-    daily = daily.round(4)  # 0.01% is finer than the chart can show; keeps the page small
-    cols = 3
-    rows = -(-len(order) // cols)
-    fig = make_subplots(rows=rows, cols=cols, shared_xaxes=True, shared_yaxes=True,
-                        subplot_titles=[labels[t] for t in order],
-                        vertical_spacing=0.06, horizontal_spacing=0.03)
-    weekends = race_weekends(start, end)
-    for i, team in enumerate(order):
-        r, c = i // cols + 1, i % cols + 1
-        for other in order:  # context: every other team, recessive, no hover
-            if other != team:
-                fig.add_trace(go.Scatter(x=daily.index, y=daily[other], mode="lines",
-                                         line=dict(color=CONTEXT, width=1), hoverinfo="skip", connectgaps=True,
-                                         showlegend=False), row=r, col=c)
-        fig.add_trace(go.Scatter(x=daily.index, y=daily[bench], mode="lines", name="Safety Car (ACWI)",
-                                 line=dict(color=SAFETY_CAR, width=1.5, dash="dash"), connectgaps=True,
-                                 hovertemplate="Safety Car (ACWI)<br>%{x|%d %b}: %{y:+.1%}<extra></extra>",
-                                 showlegend=(i == 0), legendgroup="sc"), row=r, col=c)
-        fig.add_trace(go.Scatter(x=daily.index, y=daily[team], mode="lines", name="Team (panel)",
-                                 line=dict(color=ACCENT, width=2), connectgaps=True,
-                                 hovertemplate=f"{esc(team)}<br>%{{x|%d %b}}: %{{y:+.1%}}<extra></extra>",
-                                 showlegend=(i == 0), legendgroup="team"), row=r, col=c)
-    # weekend bands after the traces: plotly skips shapes on still-empty subplots
-    for i in range(len(order)):
-        r, c = i // cols + 1, i % cols + 1
-        for a, b_, _name in weekends:
-            fig.add_vrect(x0=a, x1=b_, fillcolor=WEEKEND, line_width=0, layer="below", row=r, col=c)
-    fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", name="Other teams",
-                             line=dict(color=CONTEXT, width=1)), row=1, col=1)
-    fig.update_yaxes(tickformat="+.0%", gridcolor="#eeeeee", zeroline=True,
-                     zerolinecolor="#bbbbbb", zerolinewidth=1)
-    fig.update_xaxes(gridcolor="#f4f4f4", tickformat="%b", dtick="M2")
-    fig.update_annotations(font=dict(size=13, color=TEXT))
-    fig.update_layout(height=260 * rows, margin=dict(l=50, r=10, t=70, b=30),
-                      plot_bgcolor="#ffffff", paper_bgcolor="#ffffff",
-                      font=dict(family="system-ui, -apple-system, Segoe UI, sans-serif",
-                                color=TEXT, size=12),
-                      hovermode="closest",
-                      legend=dict(orientation="h", y=1.04, x=0, yanchor="bottom"))
-    return fig.to_html(full_html=False, include_plotlyjs=True,
-                       config={"displaylogo": False, "responsive": True})
+def _num(x, digits: int = 6):
+    """JSON-safe number: NaN -> None (JSON has no NaN)."""
+    return None if pd.isna(x) else round(float(x), digits)
+
+
+def page_data(st: pd.DataFrame, stocks: pd.DataFrame, daily: pd.DataFrame, bench_usd: float,
+              weekends: list[tuple[str, str, str]]) -> dict:
+    """Everything the page's script needs, read from the derived files only."""
+    bench_col = [c for c in daily.columns if c.startswith("ACWI")][0]
+    teams = [{"team": r.team, "pos": int(r.position), "n": int(r.n_issuers),
+              "qualified": bool(r.qualified), "verified": bool(r.list_verified_r1),
+              "ew_usd": _num(r.ew_usd), "ew_local": _num(r.ew_local),
+              "tw_usd": _num(r.tw_usd), "tw_local": _num(r.tw_local),
+              "best": None if pd.isna(r.pos_drop_one_best) else int(r.pos_drop_one_best),
+              "worst": None if pd.isna(r.pos_drop_one_worst) else int(r.pos_drop_one_worst)}
+             for r in st.itertuples()]
+    lines = {}
+    for team, g in stocks.groupby("team"):
+        g = g.sort_values("tr_usd", ascending=False)
+        lines[team] = [{"issuer": r.issuer, "ticker": r.ticker, "sponsors": r.sponsors,
+                        "tier": r.tier, "ccy": r.currency, "local": _num(r.tr_local),
+                        "fx": _num(r.fx_return), "usd": _num(r.tr_usd), "flags": r.flags}
+                       for r in g.itertuples()]
+    d = daily.round(4)  # 0.01% is finer than the chart can show; keeps the page small
+    series = {c: [_num(v, 4) for v in d[c]] for c in d.columns if c != bench_col}
+    return {"teams": teams, "lines": lines, "bench_usd": _num(bench_usd),
+            "dates": [x.strftime("%Y-%m-%d") for x in d.index], "series": series,
+            "bench": [_num(v, 4) for v in d[bench_col]],
+            "weekends": [[a, b, n] for a, b, n in weekends],
+            "colors": {"accent": ACCENT, "context": CONTEXT, "safety_car": SAFETY_CAR,
+                       "weekend": WEEKEND}}
+
+
+def script_json(obj) -> str:
+    """JSON for a <script type="application/json"> block ("</" cannot close it)."""
+    return json.dumps(obj, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
+
+
+# The page's own script: re-ranks the standings, opens a team's stocks, and
+# draws one chart panel per team. Plain JS, no build step; plotly.js is inlined.
+PAGE_JS = r"""
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("f1fin-data").textContent);
+  var state = {weight: "ew", ccy: "usd", open: {}};
+  var NAMES = {ew: "equal-weighted", tw: "tier-weighted", usd: "in USD", local: "in local currency"};
+
+  function pct(x, d) {
+    if (x === null || x === undefined) return "";
+    d = (d === undefined) ? 1 : d;
+    var f = Math.pow(10, d), v = Math.round(x * 100 * f) / f;
+    if (v === 0) return (0).toFixed(d) + "%";
+    return (v > 0 ? "+" : "−") + Math.abs(v).toFixed(d) + "%";
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+    });
+  }
+  function marks(t) {
+    return (t.qualified ? "" : "*") + (t.verified ? "" : "&Dagger;");
+  }
+
+  // ---------- standings ----------
+  function detailRow(t) {
+    var rows = (D.lines[t.team] || []).map(function (l) {
+      return "<tr><td>" + esc(l.sponsors) + (l.sponsors === l.issuer ? "" :
+               " <span class='muted'>(" + esc(l.issuer) + ")</span>") + "</td>" +
+             "<td>" + esc(l.ticker) + "</td><td>" + esc(l.tier) + "</td><td>" + esc(l.ccy) + "</td>" +
+             "<td class='num'>" + pct(l.local) + "</td><td class='num'>" + pct(l.fx) + "</td>" +
+             "<td class='num'>" + pct(l.usd) + "</td><td class='flags'>" + esc(l.flags) + "</td></tr>";
+    }).join("");
+    return "<tr class='detail'><td colspan='7'><p class='muted small'>" + esc(t.team) + ": " +
+      t.n + " listed issuer" + (t.n === 1 ? "" : "s") + ", each 1/" + t.n +
+      " of the equal-weighted portfolio at the start. Best first, in USD.</p>" +
+      "<div class='scroll'><table class='sub'><thead><tr><th>Sponsor (issuer)</th><th>Ticker</th>" +
+      "<th>Tier</th><th>Ccy</th><th class='num'>Local</th><th class='num'>FX</th>" +
+      "<th class='num'>USD</th><th>Flags</th></tr></thead><tbody>" + rows +
+      "</tbody></table></div></td></tr>";
+  }
+
+  function renderStandings() {
+    var ccy = state.ccy, key = state.weight + "_" + ccy;
+    var teams = D.teams.slice().sort(function (a, b) {
+      var x = a[key], y = b[key];
+      if (x === null && y === null) return a.pos - b.pos;
+      if (x === null) return 1;
+      if (y === null) return -1;
+      return y - x;
+    });
+    var html = teams.map(function (t, i) {
+      var open = !!state.open[t.team];
+      var ew = t["ew_" + ccy], tw = t["tw_" + ccy];
+      var twCell = tw === null ? "<span class='muted'>not verified&dagger;</span>" : pct(tw);
+      var dash = "<span class='muted'>&mdash;</span>";
+      // the Safety Car is in USD; the drop-one check is run on the official view only
+      var vs = (ccy === "usd" && t[key] !== null) ? pct(t[key] - D.bench_usd) : dash;
+      var official = key === "ew_usd";
+      var range = (!official || t.best === null) ? dash : (t.best === t.worst ? String(t.best) :
+                  t.best + "&ndash;" + t.worst);
+      var rank = t[key] === null ? "&ndash;" : String(i + 1);
+      return "<tr class='team" + (open ? " open" : "") + "'>" +
+        "<td>" + rank + "</td>" +
+        "<td><button class='expand' aria-expanded='" + open + "' data-team='" + esc(t.team) + "'>" +
+        "<span class='caret' aria-hidden='true'>&#9656;</span>" + esc(t.team) + marks(t) + "</button></td>" +
+        "<td class='num" + (state.weight === "ew" ? " sorted" : "") + "'>" + pct(ew) + "</td>" +
+        "<td class='num" + (state.weight === "tw" ? " sorted" : "") + "'>" + twCell + "</td>" +
+        "<td class='num'>" + t.n + "</td><td class='num'>" + vs + "</td>" +
+        "<td class='num'>" + range + "</td></tr>" + (open ? detailRow(t) : "");
+    }).join("");
+    document.querySelector("#standings tbody").innerHTML = html;
+    var heads = document.querySelectorAll("#standings thead th");
+    heads[2].className = "num" + (state.weight === "ew" ? " sorted" : "");
+    heads[3].className = "num" + (state.weight === "tw" ? " sorted" : "");
+    document.getElementById("view-note").innerHTML =
+      "Showing " + NAMES[state.weight] + " returns " + NAMES[ccy] + ". " +
+      (state.weight === "ew" && ccy === "usd" ? "This is the official order." :
+       "The official order is equal-weighted in USD; this view is for comparison.") +
+      (state.weight === "tw" ? " Teams without verified tiers go to the bottom." : "") +
+      (ccy === "usd" ? "" : " The Safety Car is in USD, so it has no local-currency comparison.") +
+      (state.weight === "ew" && ccy === "usd" ? "" : " The drop-one column is computed for the official view only.") +
+      " Click a team to see its stocks.";
+  }
+
+  document.querySelectorAll(".seg").forEach(function (seg) {
+    seg.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      state[seg.dataset.ctl] = b.dataset.v;
+      seg.querySelectorAll("button").forEach(function (x) {
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+      renderStandings();
+    });
+  });
+  document.querySelector("#standings tbody").addEventListener("click", function (e) {
+    var b = e.target.closest("button.expand");
+    if (!b) return;
+    var t = b.dataset.team;
+    state.open[t] = !state.open[t];
+    renderStandings();
+  });
+  renderStandings();
+
+  // ---------- race panels ----------
+  var all = [];
+  Object.keys(D.series).forEach(function (k) { all = all.concat(D.series[k]); });
+  all = all.concat(D.bench).filter(function (v) { return v !== null; });
+  var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), pad = (hi - lo) * 0.06;
+  var yr = [lo - pad, hi + pad];
+  var shapes = D.weekends.map(function (w) {
+    return {type: "rect", xref: "x", yref: "paper", x0: w[0], x1: w[1] + " 23:59", y0: 0, y1: 1,
+            fillcolor: D.colors.weekend, line: {width: 0}, layer: "below"};
+  });
+  var grid = document.getElementById("race");
+  var order = D.teams.slice().sort(function (a, b) { return a.pos - b.pos; });
+  order.forEach(function (t) {
+    var card = document.createElement("figure");
+    card.className = "panel";
+    card.innerHTML = "<figcaption><button class='to-team' data-team='" + esc(t.team) + "'>" +
+      "<span class='pos'>" + t.pos + "</span>" + esc(t.team) + marks(t) + "</button>" +
+      "<span class='ret'>" + pct(t.ew_usd) + "</span></figcaption><div class='plot'></div>";
+    grid.appendChild(card);
+    var traces = [];
+    order.forEach(function (o) {
+      if (o.team === t.team) return;
+      traces.push({x: D.dates, y: D.series[o.team], mode: "lines", connectgaps: true,
+                   line: {color: D.colors.context, width: 1}, hoverinfo: "skip", showlegend: false});
+    });
+    traces.push({x: D.dates, y: D.bench, mode: "lines", connectgaps: true, name: "Safety Car",
+                 line: {color: D.colors.safety_car, width: 1.5, dash: "dash"},
+                 hovertemplate: "%{y:+.1%}<extra>Safety Car</extra>"});
+    traces.push({x: D.dates, y: D.series[t.team], mode: "lines", connectgaps: true, name: t.team,
+                 line: {color: D.colors.accent, width: 2.2},
+                 hovertemplate: "%{y:+.1%}<extra>" + esc(t.team) + "</extra>"});
+    Plotly.newPlot(card.querySelector(".plot"), traces, {
+      height: 250, margin: {l: 46, r: 10, t: 6, b: 28}, showlegend: false,
+      paper_bgcolor: "#ffffff", plot_bgcolor: "#ffffff", hovermode: "x unified",
+      font: {family: "system-ui, -apple-system, Segoe UI, sans-serif", size: 12, color: "#191919"},
+      xaxis: {type: "date", tickformat: "%b", dtick: "M2", gridcolor: "#f2f2f2", showspikes: true,
+              spikemode: "across", spikethickness: 1, spikecolor: "#999999", spikedash: "dot",
+              hoverformat: "%-d %b %Y"},
+      yaxis: {range: yr, tickformat: "+.0%", gridcolor: "#eeeeee", zeroline: true,
+              zerolinecolor: "#bbbbbb", zerolinewidth: 1, fixedrange: true},
+      shapes: shapes
+    }, {displayModeBar: false, responsive: true});
+  });
+  grid.addEventListener("click", function (e) {
+    var b = e.target.closest("button.to-team");
+    if (!b) return;
+    state.open[b.dataset.team] = true;
+    renderStandings();
+    document.getElementById("standings").scrollIntoView({behavior: "smooth", block: "start"});
+  });
+})();
+"""
 
 
 # ---------- tables ----------
@@ -111,23 +292,24 @@ def build_chart(daily: pd.DataFrame, order: list[str], labels: dict[str, str],
 def standings_table(st: pd.DataFrame) -> str:
     rows = []
     for r in st.itertuples():
-        star = "" if r.qualified else "*"
+        star = ("" if r.qualified else "*") + ("" if r.list_verified_r1 else "&Dagger;")
         tw = pct(r.tw_usd) if not pd.isna(r.tw_usd) else '<span class="muted">not verified&dagger;</span>'
         rows.append(f"<tr><td>{esc(r.position)}</td><td>{esc(r.team)}{star}</td>"
                     f"<td class='num'>{pct(r.ew_usd)}</td><td class='num'>{tw}</td>"
-                    f"<td class='num'>{esc(r.n_issuers)}</td><td class='num'>{pct(r.excess_vs_acwi)}</td></tr>")
-    return ("<table><thead><tr><th>Pos</th><th>Team</th><th class='num'>Equal-weighted</th>"
+                    f"<td class='num'>{esc(r.n_issuers)}</td><td class='num'>{pct(r.excess_vs_acwi)}</td>"
+                    f"<td class='num'>{position_range(r.pos_drop_one_best, r.pos_drop_one_worst)}</td></tr>")
+    return ("<div class='scroll'><table id='standings'><thead><tr><th>Pos</th><th>Team</th><th class='num sorted'>Equal-weighted</th>"
             "<th class='num'>Tier-weighted</th><th class='num'>Listed issuers</th>"
-            "<th class='num'>vs Safety Car</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>")
+            "<th class='num'>vs Safety Car</th><th class='num'>Position, any one stock dropped</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>")
 
 
 def cup_table(cup: pd.DataFrame) -> str:
     rows = [f"<tr><td>{esc(r.position)}</td><td>{esc(r.issuer)}</td><td class='num'>{pct(r.tr_usd)}</td>"
-            f"<td>{esc(r.teams_owned_or_affiliated)}</td><td>{esc(r.pu_supplied_to) or '&mdash;'}</td></tr>"
+            f"<td>{esc(r.why_in_cup)}</td><td>{esc(r.pu_supplied_to) or '&mdash;'}</td></tr>"
             for r in cup.itertuples()]
-    return ("<table><thead><tr><th>Pos</th><th>Company</th><th class='num'>Total return (USD)</th>"
-            "<th>Owns or affiliated with</th><th>Supplies engines to</th></tr></thead><tbody>"
-            + "".join(rows) + "</tbody></table>")
+    return ("<div class='scroll'><table class='cup'><thead><tr><th>Pos</th><th>Company</th><th class='num'>Total return (USD)</th>"
+            "<th>Why it's here</th><th>Supplies engines to</th></tr></thead><tbody>"
+            + "".join(rows) + "</tbody></table></div>")
 
 
 # ---------- page ----------
@@ -139,6 +321,10 @@ def build_page() -> str:
     st["position"] = st.position.astype(int)
     st["n_issuers"] = st.n_issuers.astype(int)
     st["qualified"] = st.qualified.astype(str) == "True"
+    st["list_verified_r1"] = st.list_verified_r1.astype(str) == "True"
+    settled = (st.settled.astype(str) == "True").all()
+    uni = pd.read_csv(DERIVED / "data_universe.csv", keep_default_na=False)
+    rules_text = (ROOT / "RULES.md").read_text(encoding="utf-8")
     stocks = pd.read_csv(DERIVED / "stock_returns.csv", keep_default_na=False)
     cup = pd.read_csv(DERIVED / "manufacturers_cup.csv", keep_default_na=False)
     cup["tr_usd"] = cup.tr_usd.astype(float)
@@ -148,15 +334,29 @@ def build_page() -> str:
     start, end = rt.START, pd.Timestamp(window.split(" to ")[1].split(" ")[0])
     status = window.split("(")[-1].rstrip(")")
     as_of = f"{end.day} {end.strftime('%B %Y')}"
-    order = list(st.team)
-    labels = {r.team: f"{r.position}. {r.team}  {pct(r.ew_usd)}" for r in st.itertuples()}
-    chart = build_chart(daily, order, labels, start, end)
+    data_json = script_json(page_data(st, stocks, daily, bench.ew_usd, race_weekends(start, end)))
 
-    pending = stocks[stocks["flags"].str.contains("not yet published")]
+    pending = stocks[stocks["flags"].str.contains(rt.PENDING_FLAG, regex=False)]
+    # A line still waiting for its close means the build is not settled, whatever
+    # standings.csv says (it may predate the check in returns.unsettled_reasons).
+    settled = settled and pending.empty
     rebuilt = stocks[stocks.method.str.startswith("rebuilt")]
-    fixed_fx = stocks[stocks["flags"].str.contains("official 3.75 peg")]
+    fixed_fx = stocks[stocks["flags"].str.contains("|".join(re.escape(v["note"])
+                                                            for v in rt.FX_FIXED.values()))]
+    a9 = stocks[stocks["flags"].str.contains("A9:")]
+    version, amendments = rules_version(rules_text)
+    final_day = rt.FINISH["final"]
+    sources = uni.price_source.value_counts()
+    other_src = uni[uni.price_source != "yfinance"]
+    src_note = (f"Daily prices from Yahoo Finance via yfinance for {sources.get('yfinance', 0)} of "
+                f"{len(uni)} tickers")
+    if len(other_src):
+        src_note += "; " + ", ".join(f"{esc(SOURCE_NAMES.get(r.price_source, r.price_source))} for {esc(r.ticker)}" for r in other_src.itertuples())
+    moved = st[st.pos_drop_one_best.astype(float) != st.pos_drop_one_worst.astype(float)]
+    n_overlap = overlapping_neighbours(st)
+    big = st.loc[st.max_change_drop_one.astype(float).idxmax()]
     n_lines, n_teams = len(stocks), len(st)
-    unverified = sorted(rt.TIERS_UNVERIFIED)
+    unverified = sorted(st.team[~st.list_verified_r1])
     n_weekends = len(race_weekends(start, end))
     b = rt.BUDGET
     top3 = st.ew_usd.iloc[:3]
@@ -168,6 +368,23 @@ def build_page() -> str:
                         + f" the {as_of} close was not yet published, so its return runs to the day before.")
     star_note = ("" if st.qualified.all() else
                  f"<p class='muted'>* Did not qualify: fewer than {rt.R8_MIN} listed issuers (R8).</p>")
+    if len(unverified):
+        star_note += (f"<p class='muted'>&Dagger; {' and '.join(unverified)}: the sponsor list could not "
+                      "be checked against an archived partner page from the start date (R1), so it "
+                      "comes from the project's draft table. Their positions rest on a list nobody "
+                      "can verify after the fact.</p>")
+    if settled:
+        banner = (f"<strong>Provisional, as of the {as_of} close.</strong> The final standings use "
+                  f"the last close on or before {day_month(final_day)} (rule A7).")
+    else:
+        banner = (f"<strong>Preview, not yet the {as_of} close.</strong> Built before every {as_of} "
+                  "close and exchange rate was final, so these figures can still move. The final "
+                  f"standings use the last close on or before {day_month(final_day)} (rule A7).")
+    not_impl = "".join(f"<li>{esc(k)}: {esc(v)}.</li>" for k, v in rt.NOT_IMPLEMENTED.items())
+    a9_note = (f" {len(a9)} line{'s' if len(a9) != 1 else ''} fall{'s' if len(a9) == 1 else ''} under "
+               "A9 (a sponsor that left its exchange or stopped trading): "
+               + ", ".join(f"{esc(r.ticker)} ({esc(r.team)})" for r in a9.itertuples()) + "."
+               ) if len(a9) else ""
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -179,7 +396,7 @@ def build_page() -> str:
   :root {{ color-scheme: light; }}
   body {{ font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: {TEXT};
          background: #fff; margin: 0; line-height: 1.55; }}
-  main {{ max-width: 980px; margin: 0 auto; padding: 24px 20px 64px; }}
+  main {{ max-width: 1040px; margin: 0 auto; padding: 24px 20px 72px; }}
   h1 {{ font-size: 1.9rem; margin: 0.2em 0 0.1em; }}
   h2 {{ font-size: 1.3rem; margin-top: 2.2em; border-bottom: 1px solid #e6e6e6; padding-bottom: 4px; }}
   .muted {{ color: {MUTED}; }}
@@ -191,6 +408,41 @@ def build_page() -> str:
   caption {{ caption-side: bottom; text-align: left; color: {MUTED}; padding-top: 6px; font-size: 0.9rem; }}
   ul {{ padding-left: 1.2em; }}
   code {{ background: #f3f3f3; padding: 0 3px; border-radius: 3px; }}
+  .small {{ font-size: 0.88rem; }}
+  .scroll {{ overflow-x: auto; }}
+  th.sorted, td.sorted {{ font-weight: 600; }}
+  th.sorted {{ box-shadow: inset 0 -2px 0 {ACCENT}; }}
+  .controls {{ display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 12px 0 6px; }}
+  .ctl {{ display: flex; align-items: center; gap: 8px; }}
+  .ctl-label {{ color: {MUTED}; font-size: 0.9rem; }}
+  .seg {{ display: inline-flex; border: 1px solid #cfcfcf; border-radius: 8px; overflow: hidden; }}
+  .seg button {{ font: inherit; font-size: 0.9rem; border: 0; background: #fff; color: {TEXT};
+                padding: 6px 12px; cursor: pointer; }}
+  .seg button + button {{ border-left: 1px solid #cfcfcf; }}
+  .seg button[aria-pressed="true"] {{ background: {TEXT}; color: #fff; }}
+  .seg button:focus-visible, button.expand:focus-visible, button.to-team:focus-visible
+    {{ outline: 2px solid {ACCENT}; outline-offset: 2px; }}
+  #view-note {{ margin: 2px 0 10px; }}
+  button.expand, button.to-team {{ font: inherit; color: inherit; background: none; border: 0;
+                                   padding: 0; cursor: pointer; text-align: left; }}
+  button.expand:hover, button.to-team:hover {{ text-decoration: underline; }}
+  .caret {{ display: inline-block; width: 1em; color: {MUTED}; transition: transform .15s; }}
+  tr.open .caret {{ transform: rotate(90deg); }}
+  tr.team:hover {{ background: #fafafa; }}
+  tr.detail > td {{ background: #f8f8f8; padding: 10px 14px 14px; }}
+  table.sub {{ font-size: 0.86rem; margin: 0; }}
+  table.sub th, table.sub td {{ padding: 4px 8px; border-bottom: 1px solid #e8e8e8; }}
+  td.flags {{ color: {MUTED}; max-width: 340px; }}
+  table.cup td:nth-child(4) {{ max-width: 380px; }}
+  .key {{ display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 6px; font-size: 0.9rem; color: {MUTED}; }}
+  .key span {{ display: inline-flex; align-items: center; gap: 7px; }}
+  .race-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+               gap: 30px 30px; margin-top: 18px; }}
+  .panel {{ margin: 0; border: 1px solid #ececec; border-radius: 10px; padding: 12px 12px 4px; }}
+  .panel figcaption {{ display: flex; justify-content: space-between; align-items: baseline;
+                      padding: 0 4px 6px; font-weight: 600; }}
+  .panel .pos {{ display: inline-block; min-width: 1.6em; color: {MUTED}; font-weight: 400; }}
+  .panel .ret {{ font-variant-numeric: tabular-nums; }}
 </style>
 </head>
 <body>
@@ -200,10 +452,18 @@ def build_page() -> str:
 <p>Each Formula 1 team gets a portfolio of its publicly listed sponsors. Teams are ranked by
 that portfolio's total return in US dollars, from the last close before the first race
 ({start.day} {start.strftime('%B %Y')}) to the {as_of} close.</p>
-<div class="banner"><strong>Provisional, as of the {as_of} close.</strong> The final standings use
-the close on 7 December 2026 (rule A7). {NFA}</div>
+<div class="banner">{banner} {NFA}</div>
 
 <h2>Standings</h2>
+<div class="controls">
+  <div class="ctl"><span class="ctl-label">Rank by</span>
+    <div class="seg" data-ctl="weight" role="group" aria-label="Weighting">
+      <button data-v="ew" aria-pressed="true">Equal-weighted</button><button data-v="tw" aria-pressed="false">Tier-weighted</button></div></div>
+  <div class="ctl"><span class="ctl-label">Currency</span>
+    <div class="seg" data-ctl="ccy" role="group" aria-label="Currency">
+      <button data-v="usd" aria-pressed="true">USD</button><button data-v="local" aria-pressed="false">Local</button></div></div>
+</div>
+<p id="view-note" class="muted small">Equal-weighted returns in USD: the official order.</p>
 {standings_table(st)}
 <p class="muted">Equal-weighted, buy-and-hold, total return in USD (dividends included). The
 Safety Car is the iShares MSCI ACWI ETF: {pct(bench.ew_usd)} over the same window.
@@ -212,25 +472,36 @@ date; for {" and ".join(unverified)} no archived partner page exists, so none is
 Tier weights are title {b['title']:.0%}, top tier {b['top']:.0%}, other {b['other']:.0%},
 so a single stock can move them a long way.{pending_note}</p>
 {star_note}
-<p>The top three are {spread_top * 100:.1f} percentage points apart, and a single stock can move a
-team by several points. Read the order as a light-hearted scoreboard, not as evidence that one
-set of sponsors is better than another.</p>
+<p>The top three are {spread_top * 100:.1f} percentage points apart. The last column drops one
+stock from one team at a time, leaving every other team as it is: {len(moved)} of {n_teams} teams
+can change position that way, and the biggest single change is {big.team}'s, at
+{big.max_change_drop_one * 100:.1f} percentage points. Read the order as a light-hearted
+scoreboard, not as evidence that one set of sponsors is better than another.</p>
 
 <h2>The race</h2>
 <p class="muted">Cumulative total return in USD, equal-weighted, {start.day} {start.strftime('%b')} to
 {end.day} {end.strftime('%b %Y')}. One panel per team in standings order: the team in blue,
 the other teams in grey, the Safety Car (ACWI) dashed. Shaded bands are the {n_weekends} race
-weekends in the window. Hover for values. Lines join across days a
-market is shut; each holding keeps its last close.</p>
-{chart}
+weekends in the window. Every panel uses the same scale. Hover for values; click a team's name
+to see its stocks. Lines join across days a market is shut; each holding keeps its last close.</p>
+<div class="key" aria-hidden="true">
+  <span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="{ACCENT}" stroke-width="2.2"/></svg>the team</span>
+  <span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="{CONTEXT}" stroke-width="1.5"/></svg>the other teams</span>
+  <span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="{SAFETY_CAR}" stroke-width="1.5" stroke-dasharray="5 3"/></svg>Safety Car (ACWI)</span>
+  <span><svg width="16" height="12"><rect width="16" height="12" fill="{WEEKEND}"/></svg>race weekend</span>
+</div>
+<div id="race" class="race-grid"></div>
+<noscript><p class="muted">The race charts need JavaScript. The daily series is in team_daily.csv below.</p></noscript>
 
 <h2>Manufacturers' Cup</h2>
-<p>Owners and power-unit makers are kept out of the main index (R3) and ranked here on their
-own share price (A6).</p>
+<p>Companies that own a team, or build its engines, are kept out of the main index (R3) and
+ranked here on their own share price (A6). So the Cup is owners plus engine makers, not engine
+makers alone: that is why Renault and General Motors are here, though neither supplies an engine
+in 2026.</p>
 {cup_table(cup)}
 
 <h2>Method</h2>
-<p>The full rulebook is <a href="RULES.md">RULES.md</a> (version 1.1, with amendments A1&ndash;A10).
+<p>The full rulebook is <a href="RULES.md">RULES.md</a> (version {version}, with amendments {amendments}).
 In short:</p>
 <ul>
   <li><strong>Who counts.</strong> The sponsors on each team's own partner page in the Wayback
@@ -245,24 +516,30 @@ In short:</p>
   cash becomes cash at the deal price (R7, A3).</li>
   <li><strong>Tiers.</strong> Title, top tier and other come from the team's own labels (R2).
   An empty tier's weight goes to the others in proportion.</li>
-  <li><strong>Data.</strong> Daily prices from Yahoo Finance via yfinance, with checks for gaps,
+  <li><strong>Data.</strong> {src_note}, with checks for gaps,
   stale prices and large moves. Of {n_lines} team lines, {len(rebuilt)} use total return rebuilt
   from the provider's own close and dividends, because its adjusted close under-counted the
   dividend; {len(fixed_fx)} convert at the Saudi riyal's official peg because the downloaded
-  rate failed a peg check. All such lines are flagged in the CSV.</li>
+  rate failed a peg check.{a9_note} All such lines are flagged in the CSV.</li>
+  <li><strong>Not implemented</strong>, because no case has come up; each would need new code
+  before it could be scored:<ul>{not_impl}</ul></li>
 </ul>
 
 <h2>What this does not show</h2>
 <ul>
-  <li>Anything about cause. Sponsors did not make these returns and teams did not earn them.</li>
+  <li>Any link between sponsoring F1 and these returns, in either direction. The returns are
+  the sponsors' share returns; nothing here says the sponsorship, or how the team raced, had
+  anything to do with them.</li>
   <li>Private sponsors, state-owned sponsors and owners, which are often a team's biggest
   backers. The index sees only the listed part of each team's partner list.</li>
-  <li>Whether the gaps are meaningful. With {n_teams} teams, between {st.n_issuers.min()} and
-  {st.n_issuers.max()} stocks each and heavy overlap in sectors, most of the order is noise.</li>
+  <li>Whether the gaps are meaningful. Teams hold between {st.n_issuers.min()} and
+  {st.n_issuers.max()} stocks, and dropping a single stock moves {len(moved)} of {n_teams} teams
+  (see the last column of the standings). For {n_overlap} of the {n_teams - 1} pairs of
+  neighbouring teams, those position ranges overlap.</li>
   <li>Partner lists for {" and ".join(unverified)} checked against a dated archive: they come from
   the draft table instead (R1 could not be applied).</li>
   <li>Fees, taxes or trading costs. The benchmark is net of fees and withholding tax; the
-  portfolios are not. The mismatch is small and documented.</li>
+  portfolios are not. The size of that mismatch is not estimated here.</li>
 </ul>
 
 <h2>Data</h2>
@@ -273,6 +550,9 @@ In short:</p>
 <p class="muted">{NFA} No team, livery or sponsor logos are used. Built {date.today().isoformat()}
 from the project's code; every number on this page is generated, not typed.</p>
 </main>
+<script type="application/json" id="f1fin-data">{data_json}</script>
+<script>{get_plotlyjs()}</script>
+<script>{PAGE_JS}</script>
 </body>
 </html>
 """

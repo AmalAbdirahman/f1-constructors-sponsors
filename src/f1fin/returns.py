@@ -16,7 +16,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from f1fin.data import (fetch_fx, fetch_prices, fx_symbol, major_currency, usd_per_unit)
+from f1fin.check_tickers import weekmask_for
+from f1fin.data import (FINISH, fetch_fx, fetch_prices, fx_symbol, major_currency, now_utc,
+                        settle_time, usd_per_unit)
 
 ROOT = Path(__file__).resolve().parents[2]
 SPONSORS = ROOT / "data" / "ref" / "sponsors.csv"
@@ -24,8 +26,6 @@ UNIVERSE = ROOT / "data" / "derived" / "data_universe.csv"
 DERIVED = ROOT / "data" / "derived"
 
 START = pd.Timestamp("2026-03-06")  # RULES: last close on or before
-FINISH = {"provisional": pd.Timestamp("2026-12-04"),  # RULES: provisional finish
-          "final": pd.Timestamp("2026-12-07")}  # A7: last close on or before
 BENCHMARK = "ACWI"  # RULES: Safety Car
 
 BUDGET = {"title": 0.40, "top": 0.40, "other": 0.20}  # RULES: tier-weighted
@@ -35,8 +35,30 @@ ADJ_TOL = 0.005  # 50 bp: provider Adj Close vs its own Close+Dividends (Stage 1
 FX_MAX_STALE_DAYS = 4  # FX as-of lookup for a stock date (e.g. Tadawul Sunday)
 
 # R2: teams whose tiers could not be verified at the freeze (Stage 2, author
-# decision): no tier-weighted figure.
+# decision): no tier-weighted figure. They are also the teams whose lists R1
+# could not check (no snapshot_url); main() checks the two sets agree.
 TIERS_UNVERIFIED = {"Ferrari", "McLaren"}
+
+# A9: a line counts as having stopped trading when it has no trade (volume 0
+# or no row) in this many of its market's sessions up to the finish. Its value
+# is then carried at the last traded close and flagged.
+A9_NO_TRADE_SESSIONS = 10
+# A9: sponsors removed from their exchange that still trade elsewhere. Priced
+# on the venue where they trade (Yahoo carries the OTC quotes); flagged.
+VENUE_CHANGES = {
+    "PMNT": "A9: delisted from NYSE American, trades on OTCQB from 2026-06-18 "
+            "(source in sponsors.csv note)",
+}
+
+# Rules with no code path, because no case has been identified in the index.
+# Each would need code (and a test) before it could be scored; tests check
+# that every rule in RULES.md is either tested or listed here.
+NOT_IMPLEMENTED = {
+    "R7 (shares)": "takeover for shares (follow the acquirer at the exchange ratio): no "
+                   "main-index sponsor taken over for shares has been identified",
+    "A3 (mixed)": "part-cash, part-share deals: none identified; cash deals only (CFLT)",
+    "A9 (cancelled)": "shares cancelled in insolvency (-100%): no cancellation identified",
+}
 
 # R7 / A3: cash takeovers. Price while the shares trade; deal price in the deal
 # currency from the last trading day.
@@ -65,8 +87,111 @@ PU_SUPPLY = {
     "Volkswagen AG": ["Audi"],
 }
 
+# A6: why each company is in the Cup (R3 owner, R3 power-unit maker, or A5
+# owner affiliate). Facts at the freeze; sources in the sponsors.csv notes
+# and the PU_SUPPLY source above. Shown beside each Cup row.
+CUP_ROLE = {
+    "Mercedes-Benz Group": "Owns a third of the Mercedes team, and builds engines",
+    "Ferrari N.V.": "Is the Ferrari team, and builds engines",
+    "Volkswagen AG": "Owns Audi, which builds its own engines",
+    "Honda Motor": "Builds engines; owns no team",
+    "Ford Motor": "Engine partner (Red Bull Ford power units); owns no team",
+    "General Motors": "Co-owns the Cadillac team; Cadillac runs Ferrari engines in 2026",
+    "Renault": "Owns Alpine; Alpine runs Mercedes engines from 2026",
+    "Iveco Group": ("Owner affiliate (A5): Exor, Ferrari's largest shareholder, held 27% of "
+                    "Iveco at the freeze; also on Ferrari's partner list"),
+}
+
 
 # ---------- pure helpers (unit-tested) ----------
+
+PENDING_FLAG = "not yet published"  # stock_series flag: Yahoo placeholder row, no close yet
+
+
+def unsettled_reasons(now: pd.Timestamp, end: pd.Timestamp,
+                      flags_by_ticker: dict[str, list[str]]) -> list[str]:
+    """Why a build for finish day `end` is not settled (empty list = settled).
+    Settled needs both: the settle time has passed, and no ticker is still waiting
+    for Yahoo to publish a close (a placeholder row). Being past the settle time is
+    not enough: Stage 6 found a build where 37 closes were still unpublished."""
+    reasons = []
+    if now < settle_time(end):
+        reasons.append(f"the {end.date()} closes are final only after {settle_time(end)}")
+    pending = sorted(t for t, f in flags_by_ticker.items() if any(PENDING_FLAG in x for x in f))
+    if pending:
+        reasons.append(f"Yahoo has not yet published the latest close for {len(pending)} "
+                       f"ticker{'s' if len(pending) != 1 else ''}: {', '.join(pending)}")
+    return reasons
+
+
+def expected_last_session(ticker: str, day: pd.Timestamp) -> pd.Timestamp:
+    """The market's last weekday session on or before `day` (holidays not removed)."""
+    return pd.Timestamp(np.busday_offset(day.date(), 0, roll="backward",
+                                         weekmask=weekmask_for(ticker)))
+
+
+def last_traded_if_stopped(close: pd.Series, volume: pd.Series, ticker: str, end: pd.Timestamp,
+                           min_sessions: int = A9_NO_TRADE_SESSIONS) -> pd.Timestamp | None:
+    """A9: if the line has had no trade in its last `min_sessions` market sessions up
+    to `end`, return its last traded day; otherwise None."""
+    traded = close.index[(volume.reindex(close.index).fillna(0) > 0) & close.notna()
+                         & (close.index <= end)]
+    if len(traded) == 0:
+        return None
+    last = traded[-1]
+    wm = weekmask_for(ticker)
+    sessions_since = int(np.busday_count((last + pd.Timedelta(days=1)).date(),
+                                         (end + pd.Timedelta(days=1)).date(), weekmask=wm))
+    return last if sessions_since >= min_sessions else None
+
+
+def carry_from(index: pd.Series, day: pd.Timestamp) -> pd.Series:
+    """Hold the value of `day` on every later date (A9: last traded price)."""
+    out = index.copy()
+    out[out.index > day] = index.loc[day]
+    return out
+
+
+def team_row(team: str, issuers: list[str], tiers: list[str], ret_usd: list[float],
+             ret_loc: list[float], tiers_verified: bool) -> dict:
+    """One standings row: R8 qualification, equal-weighted and (if R2 tiers are
+    verified) tier-weighted returns, USD and local (A8)."""
+    usd, loc = dict(zip(issuers, ret_usd)), dict(zip(issuers, ret_loc))
+    ew = equal_weights(issuers)
+    row = {"team": team, "n_issuers": len(issuers), "qualified": len(issuers) >= R8_MIN,
+           "ew_usd": portfolio_return(usd, ew), "ew_local": portfolio_return(loc, ew)}
+    if not tiers_verified:
+        row.update(tw_usd=np.nan, tw_local=np.nan,
+                   tiers="not verified under R2 (no archived partner list at the freeze)")
+    else:
+        tw = tier_weights(dict(zip(issuers, tiers)))
+        row.update(tw_usd=portfolio_return(usd, tw), tw_local=portfolio_return(loc, tw),
+                   tiers=", ".join(f"{t}: {tiers.count(t)}" for t in BUDGET))
+    return row
+
+
+def drop_one_positions(stocks: pd.DataFrame) -> pd.DataFrame:
+    """Sensitivity, not a rule: drop one stock from one team at a time (all other
+    teams unchanged), recompute that team's equal-weighted USD return and its
+    position. Returns each team's best and worst position and the largest change
+    in its return. Teams with one stock cannot drop one."""
+    full = stocks.groupby("team").tr_usd.mean()
+    rows = []
+    for team, g in stocks.groupby("team"):
+        others = full.drop(team)
+        r = g.tr_usd.to_numpy()
+        n = len(r)
+        loo = (r.sum() - r) / (n - 1) if n > 1 else np.array([full[team]])
+        pos = [1 + int((others > x).sum()) for x in loo]
+        rows.append({"team": team, "pos_drop_one_best": min(pos), "pos_drop_one_worst": max(pos),
+                     "max_change_drop_one": float(np.max(np.abs(loo - full[team])))})
+    return pd.DataFrame(rows)
+
+
+def r1_unverified_teams(sponsors: pd.DataFrame) -> set[str]:
+    """Teams with listed sponsors but no snapshot URL: R1 could not be applied."""
+    listed = sponsors[sponsors.status == "listed"]
+    return set(listed[listed.snapshot_url == ""].team)
 
 def tr_from_dividends(close: pd.Series, dividends: pd.Series) -> pd.Series:
     """Total-return index with the provider's adjustment: on an ex-date,
@@ -202,10 +327,17 @@ def stock_series(ticker: str, end: pd.Timestamp, uni: pd.DataFrame, fx: dict[str
     pending = h[h["Close"].isna() & (h.index <= end)]
     published = h.dropna(subset=["Close"])
     if len(pending) and pending.index[-1] > published.index[-1]:
-        flags.append(f"close for {pending.index[-1].date()} not yet published; "
+        flags.append(f"close for {pending.index[-1].date()} {PENDING_FLAG}; "
                      f"return runs to {published.index[-1].date()}")
     h = published
     tr, method, gap = choose_tr(h["Close"], h["Adj Close"], h["Dividends"])
+    if ticker in VENUE_CHANGES:
+        flags.append(VENUE_CHANGES[ticker])
+    if ticker not in TAKEOVERS and "Volume" in h:
+        stopped = last_traded_if_stopped(h["Close"], h["Volume"], ticker, end)
+        if stopped is not None:
+            tr = carry_from(tr, stopped)
+            flags.append(f"A9: no trades since {stopped.date()}; carried at the last traded close")
     if method != "provider Adj Close":
         flags.append(f"{method} (provider Adj Close off by {gap:.2%})")
     if ticker in TAKEOVERS:
@@ -216,6 +348,11 @@ def stock_series(ticker: str, end: pd.Timestamp, uni: pd.DataFrame, fx: dict[str
     # Only the window matters (ratios are unaffected); keep two weeks before the
     # start so the start value is the last close on or before it.
     tr = tr[tr.index >= START - pd.Timedelta(days=14)]
+    last = tr.index[tr.index <= end][-1]
+    want = expected_last_session(ticker, end)
+    if last < want and not any(PENDING_FLAG in f or f.startswith(("R7", "A9: no trades"))
+                                  for f in flags):
+        flags.append(f"no close for {want.date()} in the data; return runs to {last.date()}")
     ccy = uni.set_index("ticker").loc[ticker].price_ccy
     if ticker in TAKEOVERS and TAKEOVERS[ticker]["currency"] != ccy:
         raise NotImplementedError("A3 cash in a currency other than the listing currency")
@@ -244,10 +381,20 @@ def load_fx(uni: pd.DataFrame) -> dict[str, pd.Series]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--finish", choices=list(FINISH), default="provisional")
+    ap.add_argument("--allow-unsettled", action="store_true",
+                    help="build before every finish-day close is final (labelled unsettled)")
     args = ap.parse_args()
     end = FINISH[args.finish]
+    # Fail fast on the clock before downloading anything; the full check is below.
+    if now_utc() < settle_time(end) and not args.allow_unsettled:
+        raise SystemExit(f"The {end.date()} closes are final only after {settle_time(end)}; "
+                         "rerun then, or pass --allow-unsettled for a labelled preview.")
 
     sponsors = pd.read_csv(SPONSORS, dtype=str, keep_default_na=False)
+    r1_unverified = r1_unverified_teams(sponsors)
+    if r1_unverified != TIERS_UNVERIFIED:
+        raise ValueError(f"R1-unverified teams {sorted(r1_unverified)} differ from "
+                         f"TIERS_UNVERIFIED {sorted(TIERS_UNVERIFIED)}: decide and update")
     uni = pd.read_csv(UNIVERSE, dtype=str, keep_default_na=False)
     fx = load_fx(uni)
     cache: dict[str, dict] = {}
@@ -257,8 +404,19 @@ def main() -> None:
             cache[t] = stock_series(t, end, uni, fx)
         return cache[t]
 
-    # per line
     lines = team_lines(sponsors)
+    owners = sponsors[(sponsors.status == "owner") & (sponsors.ticker != "")]
+    # Load every series first, so settlement is judged on all of them.
+    for t in sorted(set(lines.ticker) | set(owners.ticker) | {BENCHMARK}):
+        series(t)
+    reasons = unsettled_reasons(now_utc(), end, {t: s["flags"] for t, s in cache.items()})
+    settled = not reasons
+    if reasons and not args.allow_unsettled:
+        raise SystemExit("Not settled: " + "; ".join(reasons) + ". Placeholder rows are "
+                         "re-downloaded on every run, so rerun later, or pass --allow-unsettled "
+                         "for a labelled preview.")
+
+    # per line
     stock_rows = []
     for r in lines.itertuples():
         s = series(r.ticker)
@@ -279,20 +437,10 @@ def main() -> None:
     team_rows, daily = [], {}
     for team, g in stocks.groupby("team", sort=True):
         keys = list(g.issuer)
-        ret_usd = dict(zip(keys, g.tr_usd))
-        ret_loc = dict(zip(keys, g.tr_local))
         ew = equal_weights(keys)
-        row = {"team": team, "n_issuers": len(keys),
-               "qualified": len(keys) >= R8_MIN,
-               "ew_usd": portfolio_return(ret_usd, ew),
-               "ew_local": portfolio_return(ret_loc, ew)}
-        if team in TIERS_UNVERIFIED:
-            row.update(tw_usd=np.nan, tw_local=np.nan,
-                       tiers="not verified under R2 (no archived partner list at the freeze)")
-        else:
-            tw = tier_weights(dict(zip(keys, g.tier)))
-            row.update(tw_usd=portfolio_return(ret_usd, tw), tw_local=portfolio_return(ret_loc, tw),
-                       tiers=", ".join(f"{t}: {(g.tier == t).sum()}" for t in BUDGET))
+        row = team_row(team, keys, list(g.tier), list(g.tr_usd), list(g.tr_local),
+                       tiers_verified=team not in TIERS_UNVERIFIED)
+        row["list_verified_r1"] = team not in r1_unverified
         row["n_flagged_lines"] = int((g["flags"] != "").sum())
         team_rows.append(row)
         daily[team] = portfolio_daily({k: series(t)["usd"] for k, t in zip(keys, g.ticker)},
@@ -301,13 +449,18 @@ def main() -> None:
 
     st = pd.DataFrame(team_rows).sort_values("ew_usd", ascending=False, ignore_index=True)
     st.insert(0, "position", range(1, len(st) + 1))
+    st = st.merge(drop_one_positions(stocks), on="team", how="left")
     st["label"] = np.where(st.qualified, "", "* Did not qualify (R8)")
+    st["label"] = [("; ".join(x for x in [lab, "" if v else "list not checked against an archive (R1)"] if x))
+                   for lab, v in zip(st.label, st.list_verified_r1)]
+    st["settled"] = settled
     st["excess_vs_acwi"] = st.ew_usd - bench  # display only (RULES)
-    st["window"] = f"{START.date()} to {end.date()} ({args.finish})"
+    st["window"] = (f"{START.date()} to {end.date()} ({args.finish}"
+                    f"{'' if settled else ', unsettled'})")
     bench_row = {"position": "", "team": "ACWI (Safety Car)", "ew_usd": bench,
                  "window": f"{b0.date()} to {b1.date()}"}
     st = pd.concat([st, pd.DataFrame([bench_row])], ignore_index=True)
-    for c in ["n_issuers", "n_flagged_lines"]:
+    for c in ["n_issuers", "n_flagged_lines", "pos_drop_one_best", "pos_drop_one_worst"]:
         st[c] = st[c].astype("Int64")
     # consistency: each daily series ends at the team's buy-and-hold return
     for team in daily:
@@ -315,7 +468,6 @@ def main() -> None:
         assert abs(daily[team].iloc[-1] - want) < 1e-9, (team, daily[team].iloc[-1], want)
 
     # Manufacturers' Cup (A6)
-    owners = sponsors[(sponsors.status == "owner") & (sponsors.ticker != "")]
     cup_rows = []
     for (issuer, ticker), g in owners.groupby(["issuer", "ticker"], sort=True):
         s = series(ticker)
@@ -326,6 +478,7 @@ def main() -> None:
                          "tr_usd": usd, "tr_local": loc,
                          "teams_owned_or_affiliated": ", ".join(owns),
                          "pu_supplied_to": ", ".join(PU_SUPPLY.get(issuer, [])),
+                         "why_in_cup": CUP_ROLE[issuer],  # KeyError = a new Cup row needs a reason
                          "start_date": d0.date(), "end_date": d1.date(),
                          "flags": "; ".join(s["flags"])})
     cup = pd.DataFrame(cup_rows).sort_values("tr_usd", ascending=False, ignore_index=True)
