@@ -7,11 +7,12 @@ not committed; this report holds summary checks only. Not financial advice.
 
 - Tickers requested: 141 (132 main index, 8 Manufacturers' Cup, 1 benchmark; a ticker can be in both groups).
 - Downloaded: 141. Failed: 0. From a second source: 1.
-- Latest close not yet published by Yahoo: 11 tickers (0700.HK, 1736.TW, 1910.HK, 2502.T, 5334.T, 6141.T, 6301.T, 7203.T, 7267.T, 7821.T, MPHASIS.NS).
+- Latest close not yet published by Yahoo: 1 tickers (MPHASIS.NS).
 - Window requested: 2026-01-01 to the latest close.
-- Latest close per ticker: 2026-03-16 (1), 2026-12-09 (12), 2026-12-10 (128).
+- Latest close per ticker: 2026-03-16 (1), 2026-12-09 (2), 2026-12-10 (138).
 - Tickers with a close on or before the start (2026-03-06): 141 of 141.
 - Tickers with a close within 7 days before the provisional finish (2026-12-04): 140 of 141.
+- Tickers with a close within 7 days before the final finish (2026-12-07): 140 of 141.
 - Median coverage (rows / weekdays, holidays not removed): 0.967; lowest: 1736.TW 0.931, 2502.T 0.934, 5334.T 0.934, 6141.T 0.934, 6301.T 0.934.
 - Dividend events in 2026: 265 across 101 tickers. Split events: 4 (5334.T, APH, CRWD, MNST).
 
@@ -32,20 +33,11 @@ not committed; this report holds summary checks only. Not financial advice.
 
 - `CFLT`: stockanalysis, 2026-01-02 to 2026-03-16 (50 rows). delisted 17 Mar 2026 after IBM's $31 cash takeover (A3); paid no dividends, so Dividends=0 is exact.
 
-## Tickers with issues (16)
+## Tickers with issues (7)
 
 | Ticker | Group | Teams | Currency | Issues |
 |---|---|---|---|---|
-| `0700.HK` | main | Ferrari | HKD | close for 2026-12-10 not yet published by Yahoo (open, high, low and volume present); re-downloaded on every run, never filled |
-| `1736.TW` | main | Alpine | TWD | close for 2026-12-10 not yet published by Yahoo (open, high, low and volume present); re-downloaded on every run, never filled; gaps: 2026-02-11..2026-02-23 (7d) |
-| `1910.HK` | main | McLaren | HKD | close for 2026-12-10 not yet published by Yahoo (open, high, low and volume present); re-downloaded on every run, never filled |
-| `2502.T` | main | Ferrari | JPY | close for 2026-12-10 not yet published by Yahoo (open, high, low and volume present); re-downloaded on every run, never filled |
-| `5334.T` | main | Ferrari | JPY | close for 2026-12-10 not yet published by Yahoo (open, high, low and volume present); re-downloaded on every run, never filled |
-| `6141.T` | main | Red Bull | JPY | close for 2026-12-10 not yet published by Yahoo (open, high, low and volume present); re-downloaded on every run, never filled |
-| `6301.T` | main | Williams | JPY | close for 2026-12-10 not yet published by Yahoo (open, high, low and volume present); re-downloaded on every run, never filled |
-| `7203.T` | main | Haas | JPY | close for 2026-12-10 not yet published by Yahoo (open, high, low and volume present); re-downloaded on every run, never filled |
-| `7267.T` | cup | Aston Martin | JPY | close for 2026-12-10 not yet published by Yahoo (open, high, low and volume present); re-downloaded on every run, never filled |
-| `7821.T` | main | Ferrari | JPY | close for 2026-12-10 not yet published by Yahoo (open, high, low and volume present); re-downloaded on every run, never filled |
+| `1736.TW` | main | Alpine | TWD | gaps: 2026-02-11..2026-02-23 (7d) |
 | `AMBP3.SA` | main | Ferrari | BRL | stale: 2026-01-14..2026-01-20 (5d), 2026-02-18..2026-02-24 (5d), 2026-05-08..2026-05-14 (5d), 2026-05-25..2026-06-02 (7d), 2026-06-29..2026-07-03 (5d), 2026-08-10..2026-08-14 (5d), 2026-09-03..2026-09-14 (7d), 2026-10-09..2026-10-23 (10d), 2026-10-28..2026-11-10 (9d), 2026-11-18..2026-12-09 (15d); unconfirmed moves: 2026-10-02:-35.3%, 2026-10-05:+36.4% |
 | `ART.AX` | main | Racing Bulls | AUD | stale: 2026-10-29..2026-11-04 (5d) |
 | `CFLT` | main | Racing Bulls | USD | delisted: last trading day 2026-03-16 (delisted 17 Mar 2026 after IBM's $31 cash takeover (A3)) |

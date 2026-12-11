@@ -1,0 +1,13 @@
+position,team,n_issuers,qualified,ew_usd,ew_local,tw_usd,tw_local,tiers,list_verified_r1,n_flagged_lines,pos_drop_one_best,pos_drop_one_worst,max_change_drop_one,label,settled,excess_vs_acwi,window
+1,McLaren,22,True,0.307146,0.319151,,,not verified under R2 (no archived partner list at the freeze),False,1,1,3,0.072501,list not checked against an archive (R1),True,0.231740,2026-03-06 to 2026-12-04 (provisional)
+2,Audi,6,True,0.274374,0.304577,0.194957,0.227732,"title: 0, top: 1, other: 5",True,1,1,6,0.155712,,True,0.198968,2026-03-06 to 2026-12-04 (provisional)
+3,Mercedes,19,True,0.261264,0.296556,0.599108,0.612256,"title: 0, top: 2, other: 17",True,0,2,4,0.068400,,True,0.185858,2026-03-06 to 2026-12-04 (provisional)
+4,Williams,8,True,0.203536,0.209612,0.468644,0.470958,"title: 1, top: 0, other: 7",True,1,4,5,0.061179,,True,0.128130,2026-03-06 to 2026-12-04 (provisional)
+5,Racing Bulls,10,True,0.150534,0.190771,0.216083,0.232849,"title: 2, top: 0, other: 8",True,1,5,7,0.049150,,True,0.075128,2026-03-06 to 2026-12-04 (provisional)
+6,Haas,6,True,0.139652,0.144164,0.055004,0.069744,"title: 1, top: 0, other: 5",True,0,5,7,0.053460,,True,0.064246,2026-03-06 to 2026-12-04 (provisional)
+7,Cadillac,3,True,0.116328,0.155965,0.116328,0.155965,"title: 0, top: 0, other: 3",True,0,2,9,0.196249,,True,0.040922,2026-03-06 to 2026-12-04 (provisional)
+8,Ferrari,23,True,0.011778,0.052719,,,not verified under R2 (no archived partner list at the freeze),False,2,8,9,0.030427,list not checked against an archive (R1),True,-0.063628,2026-03-06 to 2026-12-04 (provisional)
+9,Red Bull,16,True,0.001505,0.036910,-0.228643,-0.216054,"title: 1, top: 0, other: 15",True,1,8,9,0.031946,,True,-0.073901,2026-03-06 to 2026-12-04 (provisional)
+10,Aston Martin,16,True,-0.106481,-0.092122,-0.060777,-0.057495,"title: 1, top: 1, other: 14",True,2,10,10,0.055362,,True,-0.181887,2026-03-06 to 2026-12-04 (provisional)
+11,Alpine,13,True,-0.197636,-0.166813,0.041778,0.108193,"title: 0, top: 1, other: 12",True,1,11,11,0.042493,,True,-0.273042,2026-03-06 to 2026-12-04 (provisional)
+,ACWI (Safety Car),,,0.075406,,,,,,,,,,,,,2026-03-06 to 2026-12-04

@@ -1,3 +1,4 @@
+import pytest
 import pandas as pd
 
 from f1fin import report as rp
@@ -31,7 +32,8 @@ def test_overlapping_neighbours() -> None:
 def test_page_has_required_notices_and_no_images() -> None:
     page = rp.build_page()
     assert rp.NFA in page
-    assert "Provisional, as of the" in page or "Preview, not yet the" in page
+    assert any(b in page for b in ("Final, as of the", "Provisional, as of the",
+                                   "Preview, not yet the"))
     assert "<img" not in page
     st = pd.read_csv(rp.DERIVED / "standings.csv", keep_default_na=False)
     for team in st[st.list_verified_r1.astype(str) == "False"].team:
@@ -65,4 +67,31 @@ def test_page_never_says_provisional_while_a_close_is_pending() -> None:
     page = rp.build_page()
     stocks = pd.read_csv(rp.DERIVED / "stock_returns.csv", keep_default_na=False)
     if stocks["flags"].str.contains(rp.rt.PENDING_FLAG, regex=False).any():
-        assert "Provisional, as of the" not in page and "Preview, not yet the" in page
+        assert "Preview, not yet the" in page
+        assert "Provisional, as of the" not in page and "Final, as of the" not in page
+
+
+# ---------- Stage 7: rank changes since the provisional table ----------
+
+def test_ordinal() -> None:
+    assert [rp.ordinal(n) for n in (1, 2, 3, 4, 11, 12, 13, 21, 22, 111)] ==         ["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "111th"]
+
+
+def test_rank_moves_hand_example() -> None:
+    prov = pd.DataFrame({"team": ["A", "B", "C"], "position": [1, 2, 3]})
+    final = pd.DataFrame({"team": ["B", "A", "C"], "position": [1, 2, 3]})
+    assert rp.rank_moves(prov, final, "team") == ["B 2nd to 1st", "A 1st to 2nd"]
+    assert rp.rank_moves(prov, prov, "team") == []
+    other = pd.DataFrame({"team": ["A", "B", "D"], "position": [1, 2, 3]})
+    with pytest.raises(ValueError):
+        rp.rank_moves(prov, other, "team")  # different entries: refuse, don't guess
+
+
+def test_rank_change_note() -> None:
+    fri = pd.Timestamp("2026-12-04")
+    assert rp.rank_change_note([], [], fri) == (
+        "No team and no Manufacturers' Cup entry changed position since the provisional "
+        "table (4 December close).")
+    assert rp.rank_change_note(["B 2nd to 1st", "A 1st to 2nd"], [], fri) == (
+        "Position changes since the provisional table (4 December close): teams: "
+        "B 2nd to 1st, A 1st to 2nd; Manufacturers' Cup: none.")

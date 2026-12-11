@@ -61,7 +61,33 @@ def overlapping_neighbours(st: pd.DataFrame) -> int:
     return int(sum(b[i + 1] <= w[i] for i in range(len(st) - 1)))
 
 
-DOWNLOADS = ["standings.csv", "stock_returns.csv", "manufacturers_cup.csv", "team_daily.csv"]
+DOWNLOADS = ["standings.csv", "stock_returns.csv", "manufacturers_cup.csv", "team_daily.csv",
+             "standings_provisional.csv"]
+
+
+def ordinal(n: int) -> str:
+    suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suffix}"
+
+
+def rank_moves(prov: pd.DataFrame, final: pd.DataFrame, key: str) -> list[str]:
+    """Stage 7: entries whose position differs between the provisional and final
+    tables, as "X 2nd to 3rd", in final order. Both tables must hold the same entries."""
+    p = prov.set_index(key).position.astype(int)
+    f = final.set_index(key).position.astype(int).sort_values()
+    if set(p.index) != set(f.index):
+        raise ValueError(f"provisional and final {key}s differ: {sorted(set(p.index) ^ set(f.index))}")
+    return [f"{k} {ordinal(p[k])} to {ordinal(v)}" for k, v in f.items() if p[k] != v]
+
+
+def rank_change_note(team_moves: list[str], cup_moves: list[str], prov_day: pd.Timestamp) -> str:
+    """One line on position changes since the provisional table."""
+    since = f"since the provisional table ({day_month(prov_day, year=False)} close)"
+    if not team_moves and not cup_moves:
+        return f"No team and no Manufacturers' Cup entry changed position {since}."
+    parts = [f"teams: {', '.join(team_moves) if team_moves else 'none'}",
+             f"Manufacturers' Cup: {', '.join(cup_moves) if cup_moves else 'none'}"]
+    return f"Position changes {since}: " + "; ".join(parts) + "."
 
 
 def pct(x: float, digits: int = 1) -> str:
@@ -373,7 +399,15 @@ def build_page() -> str:
                       "be checked against an archived partner page from the start date (R1), so it "
                       "comes from the project's draft table. Their positions rest on a list nobody "
                       "can verify after the fact.</p>")
-    if settled:
+    if settled and status == "final":
+        prov_st = pd.read_csv(DERIVED / "standings_provisional.csv", keep_default_na=False)
+        prov_st = prov_st[~prov_st.team.str.startswith("ACWI")]
+        prov_cup = pd.read_csv(DERIVED / "manufacturers_cup_provisional.csv", keep_default_na=False)
+        note = rank_change_note(rank_moves(prov_st, st, "team"), rank_moves(prov_cup, cup, "issuer"),
+                                rt.FINISH["provisional"])
+        banner = (f"<strong>Final, as of the {as_of} close</strong> (the chequered flag: each "
+                  f"market's last close on or before {day_month(final_day)}, rule A7). {esc(note)}")
+    elif settled:
         banner = (f"<strong>Provisional, as of the {as_of} close.</strong> The final standings use "
                   f"the last close on or before {day_month(final_day)} (rule A7).")
     else:

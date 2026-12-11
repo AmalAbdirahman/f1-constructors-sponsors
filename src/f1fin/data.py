@@ -240,6 +240,7 @@ class Quality:
     coverage: float = 0.0  # rows / expected weekdays, start..last
     has_start: bool = False
     has_provisional: bool = False
+    has_final: bool = False
     nan_closes: int = 0
     gaps: list[str] = field(default_factory=list)
     stale: list[str] = field(default_factory=list)
@@ -293,6 +294,8 @@ def check_prices(q: Quality, info: dict, hist: pd.DataFrame) -> Quality:
     q.coverage = round(q.rows / max(1, expected_days(h.index[0], h.index[-1], wm)), 3)
     q.has_start = bool((h.index <= START).any())
     q.has_provisional = bool((h.index <= PROVISIONAL).any()) and h.index[-1] >= PROVISIONAL - pd.Timedelta(days=7)
+    fin = FINISH["final"]
+    q.has_final = bool((h.index <= fin).any()) and h.index[-1] >= fin - pd.Timedelta(days=7)
     if has_placeholder_tail(h):
         q.pending_close = str(h.index[-1].date())
     q.nan_closes = int(h["Close"].isna().sum()) - (1 if q.pending_close else 0)
@@ -406,6 +409,8 @@ def write_report(qs: list[Quality], fx: list[dict], fx_needed: dict[str, list[st
         f"{sum(q.has_start for q in ok)} of {len(ok)}.",
         f"- Tickers with a close within 7 days before the provisional finish "
         f"({PROVISIONAL.date()}): {sum(q.has_provisional for q in ok)} of {len(ok)}.",
+        f"- Tickers with a close within 7 days before the final finish "
+        f"({FINISH['final'].date()}): {sum(q.has_final for q in ok)} of {len(ok)}.",
         f"- Median coverage (rows / weekdays, holidays not removed): "
         f"{np.median([q.coverage for q in ok]):.3f}; lowest: "
         + ", ".join(f"{q.ticker} {q.coverage:.3f}" for q in sorted(ok, key=lambda q: q.coverage)[:5]) + ".",

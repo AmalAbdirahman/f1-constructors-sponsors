@@ -27,6 +27,9 @@ DERIVED = ROOT / "data" / "derived"
 
 START = pd.Timestamp("2026-03-06")  # RULES: last close on or before
 BENCHMARK = "ACWI"  # RULES: Safety Car
+# Stage 7: the final table goes in the plain file names (the site reads those);
+# the provisional table is kept beside it so rank changes come from code.
+OUTPUT_SUFFIX = {"final": "", "provisional": "_provisional"}
 
 BUDGET = {"title": 0.40, "top": 0.40, "other": 0.20}  # RULES: tier-weighted
 TIER_RANK = {"title": 0, "top": 1, "other": 2}  # A2: highest tier wins
@@ -380,7 +383,7 @@ def load_fx(uni: pd.DataFrame) -> dict[str, pd.Series]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--finish", choices=list(FINISH), default="provisional")
+    ap.add_argument("--finish", choices=list(FINISH), default="final")
     ap.add_argument("--allow-unsettled", action="store_true",
                     help="build before every finish-day close is final (labelled unsettled)")
     args = ap.parse_args()
@@ -485,10 +488,11 @@ def main() -> None:
     cup.insert(0, "position", range(1, len(cup) + 1))
 
     DERIVED.mkdir(parents=True, exist_ok=True)
-    st.to_csv(DERIVED / "standings.csv", index=False, float_format="%.6f")
-    stocks.to_csv(DERIVED / "stock_returns.csv", index=False, float_format="%.6f")
-    cup.to_csv(DERIVED / "manufacturers_cup.csv", index=False, float_format="%.6f")
-    pd.DataFrame(daily).to_csv(DERIVED / "team_daily.csv", float_format="%.6f",
+    sfx = OUTPUT_SUFFIX[args.finish]
+    st.to_csv(DERIVED / f"standings{sfx}.csv", index=False, float_format="%.6f")
+    stocks.to_csv(DERIVED / f"stock_returns{sfx}.csv", index=False, float_format="%.6f")
+    cup.to_csv(DERIVED / f"manufacturers_cup{sfx}.csv", index=False, float_format="%.6f")
+    pd.DataFrame(daily).to_csv(DERIVED / f"team_daily{sfx}.csv", float_format="%.6f",
                                index_label="date")
     show = st[["position", "team", "n_issuers", "ew_usd", "ew_local", "tw_usd", "tw_local",
                "excess_vs_acwi", "n_flagged_lines", "label"]].copy()
